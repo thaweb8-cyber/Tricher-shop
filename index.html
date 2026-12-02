@@ -169,6 +169,11 @@
 
             <!-- ส่วนสมาชิก & ยอดเงิน & ปุ่ม Admin -->
             <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+                <!-- ปุ่มเปิด-ปิดเสียงกดน่ารักๆ -->
+                <button type="button" id="btnToggleCuteSound" onclick="toggleCuteSound()" class="bg-[#F9E6EF] hover:bg-[#F2D2E1] border border-[#E5C1D5] text-[#9d5c7d] p-1.5 rounded-full text-xs font-medium transition cursor-pointer flex items-center justify-center shadow-2xs shrink-0" title="เปิด/ปิดเสียงกดน่ารักๆ">
+                    <i data-lucide="volume-2" class="w-3.5 h-3.5 pointer-events-none"></i>
+                </button>
+
                 <!-- ปุ่มประวัติลูกค้า (แสดงเมื่อเข้าสู่ระบบแล้ว) -->
                 <button id="navHistoryBtn" onclick="openCustomerHistoryModal()" class="hidden items-center gap-1 bg-[#F9E6EF] hover:bg-[#F2D2E1] border border-[#E5C1D5] text-[#9d5c7d] px-2.5 py-1.5 rounded-full text-xs font-medium transition cursor-pointer shadow-xs whitespace-nowrap" title="ประวัติการสั่งซื้อและเติมเงิน">
                     <i data-lucide="history" class="w-3.5 h-3.5 text-[#9d5c7d] shrink-0"></i>
@@ -515,29 +520,42 @@
 
             <!-- ปุ่มเลือกจำนวนเงินด่วน -->
             <div class="grid grid-cols-4 gap-2">
+                <button onclick="selectTopupAmount(1)" class="py-2 rounded-xl bg-white hover:bg-[#D8A3BE] hover:text-slate-900 border border-[#F2D2E1] font-cute font-bold text-sm text-[#9d5c7d] transition cursor-pointer shadow-2xs">1 ฿</button>
                 <button onclick="selectTopupAmount(50)" class="py-2 rounded-xl bg-white hover:bg-[#D8A3BE] hover:text-slate-900 border border-[#F2D2E1] font-cute font-bold text-sm text-[#9d5c7d] transition cursor-pointer shadow-2xs">50 ฿</button>
                 <button onclick="selectTopupAmount(100)" class="py-2 rounded-xl bg-white hover:bg-[#D8A3BE] hover:text-slate-900 border border-[#F2D2E1] font-cute font-bold text-sm text-[#9d5c7d] transition cursor-pointer shadow-2xs">100 ฿</button>
                 <button onclick="selectTopupAmount(300)" class="py-2 rounded-xl bg-white hover:bg-[#D8A3BE] hover:text-slate-900 border border-[#F2D2E1] font-cute font-bold text-sm text-[#9d5c7d] transition cursor-pointer shadow-2xs">300 ฿</button>
-                <button onclick="selectTopupAmount(500)" class="py-2 rounded-xl bg-white hover:bg-[#D8A3BE] hover:text-slate-900 border border-[#F2D2E1] font-cute font-bold text-sm text-[#9d5c7d] transition cursor-pointer shadow-2xs">500 ฿</button>
             </div>
 
-            <!-- กรอกยอดเงินเอง -->
+            <!-- กรอกยอดเงินเอง (ขั้นต่ำ 1 บาท) -->
             <div class="flex items-center gap-2">
-                <input type="number" id="topupAmountInput" value="100" min="1" oninput="updateTopupQR()" placeholder="ระบุจำนวนเงิน (บาท)" class="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-[#E5C1D5] focus:border-[#D8A3BE] focus:outline-none text-sm font-semibold text-center text-[#9d5c7d]">
+                <input type="number" id="topupAmountInput" value="1" min="1" step="1" oninput="updateTopupQR()" placeholder="ระบุจำนวนเงิน (ขั้นต่ำ 1 บาท)" class="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-[#E5C1D5] focus:border-[#D8A3BE] focus:outline-none text-sm font-semibold text-center text-[#be185d]">
             </div>
 
             <!-- กล่องแสดง QR Code พร้อมเพย์ -->
-            <div class="bg-white p-4 rounded-3xl border-2 border-dashed border-[#E5C1D5] text-center space-y-2 shadow-2xs">
+            <div class="bg-white p-4 rounded-3xl border-2 border-dashed border-[#E5C1D5] text-center space-y-2.5 shadow-2xs">
                 <div class="inline-block bg-gradient-to-r from-[#E5C1D5] to-[#D8A3BE] text-slate-900 text-[10px] font-bold px-3 py-0.5 rounded-full tracking-wider">
                     THAI QR PAYMENT • PROMPTPAY
                 </div>
                 <div class="bg-white p-2.5 rounded-2xl inline-block shadow-sm border-2 border-[#E5C1D5]">
-                    <img id="promptpayQrImg" src="https://i.ibb.co/4ZbHMydH/IMG-2351.jpg" alt="PromptPay QR Code ชรินพัชร เพชรสวน" onerror="this.onerror=null; this.src='https://placehold.co/200x200/FFFFFF/9d5c7d?text=QR+Code';" class="w-44 h-44 object-contain mx-auto">
+                    <img id="promptpayQrImg" src="https://i.ibb.co/XrMsybqt/IMG-4103.jpg" alt="PromptPay QR Code Athittiyaporn" onerror="this.onerror=null; this.src='https://placehold.co/200x200/FFFFFF/be185d?text=QR+Code';" class="w-44 h-44 object-contain mx-auto">
                 </div>
-                <div class="text-xs space-y-1">
-                    <p class="font-bold text-slate-800 text-sm" id="displayBankAccountName">ชื่อบัญชี: ชรินพัชร เพชรสวน เท่านั้น</p>
-                    <p class="text-[#9d5c7d] font-cute font-bold text-base">ยอดโอน: <span id="displayQrAmount">100.00</span> บาท</p>
-                    <div class="mt-1.5 bg-[#F9E6EF] border border-[#F2D2E1] text-[#9d5c7d] font-semibold text-[11px] px-3 py-1 rounded-xl inline-flex items-center gap-1.5">
+                <div class="text-xs space-y-1.5">
+                    <p class="font-bold text-[#be185d] text-sm" id="displayBankAccountName">ชื่อบัญชี: Athittiyaporn</p>
+                    
+                    <!-- กล่องแสดงหมายเลขบัญชีพร้อมปุ่มคัดลอก -->
+                    <div class="bg-[#F9E6EF]/85 border border-[#D8A3BE] rounded-2xl px-3.5 py-2 flex items-center justify-between gap-2 max-w-[270px] mx-auto shadow-2xs">
+                        <div class="text-left">
+                            <span class="text-[10px] text-[#9d5c7d] block font-medium">หมายเลขบัญชี</span>
+                            <span id="displayBankAccountNumber" class="font-cute font-bold text-base text-[#be185d] tracking-wide select-all">215-1-36554-2</span>
+                        </div>
+                        <button type="button" onclick="copyBankAccountNumber()" class="px-3 py-1.5 rounded-xl bg-[#D8A3BE] hover:bg-[#E5C1D5] text-[#831843] font-bold text-xs cursor-pointer inline-flex items-center gap-1 transition shrink-0 shadow-2xs">
+                            <i data-lucide="copy" class="w-3.5 h-3.5 pointer-events-none"></i>
+                            <span class="pointer-events-none">คัดลอก</span>
+                        </button>
+                    </div>
+
+                    <p class="text-[#be185d] font-cute font-bold text-base">ยอดโอน: <span id="displayQrAmount">1.00</span> บาท</p>
+                    <div class="mt-1.5 bg-[#F9E6EF] border border-[#F2D2E1] text-[#be185d] font-semibold text-[11px] px-3 py-1 rounded-xl inline-flex items-center gap-1.5">
                         <i data-lucide="alert-triangle" class="w-3.5 h-3.5 shrink-0"></i>
                         <span>ห้ามนำคิวอาโค้ดไปแอบอ้างเด็ดขาด</span>
                     </div>
@@ -930,16 +948,22 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
                                     <label class="block text-xs font-medium text-slate-500 mb-1">ชื่อบัญชีรับเงิน (ใช้ตรวจสอบสลิป)</label>
-                                    <input type="text" id="settingAccountName" value="ชรินพัชร เพชรสวน เท่านั้น" placeholder="เช่น ชรินพัชร เพชรสวน เท่านั้น" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7FA] text-slate-800 border border-[#E5C1D5] focus:outline-none focus:border-[#D8A3BE]">
+                                    <input type="text" id="settingAccountName" value="Athittiyaporn" placeholder="เช่น Athittiyaporn" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7FA] text-[#be185d] font-semibold border border-[#E5C1D5] focus:outline-none focus:border-[#D8A3BE]">
                                 </div>
                                 <div>
-                                    <label class="block text-xs font-medium text-slate-500 mb-1">อัปโหลดรูปภาพ QR Code ใหม่ (จากเครื่อง)</label>
-                                    <input type="file" id="settingQrFileUpload" accept="image/*" onchange="handleAdminQrUpload(event)" class="w-full text-xs text-slate-500 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#F9E6EF] file:text-[#9d5c7d] hover:file:bg-[#F2D2E1] cursor-pointer">
+                                    <label class="block text-xs font-medium text-slate-500 mb-1">หมายเลขบัญชีรับเงิน</label>
+                                    <input type="text" id="settingAccountNumber" value="215-1-36554-2" placeholder="เช่น 215-1-36554-2" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7FA] text-[#be185d] font-semibold border border-[#E5C1D5] focus:outline-none focus:border-[#D8A3BE]">
                                 </div>
                             </div>
-                            <div>
-                                <label class="block text-xs font-medium text-slate-500 mb-1">หรือใส่ลิงก์รูปภาพ QR Code (URL)</label>
-                                <input type="text" id="settingCustomQrUrl" value="https://i.ibb.co/4ZbHMydH/IMG-2351.jpg" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7FA] text-slate-800 border border-[#E5C1D5] focus:outline-none focus:border-[#D8A3BE]">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-500 mb-1">ลิงก์รูปภาพ QR Code (URL)</label>
+                                    <input type="text" id="settingCustomQrUrl" value="https://i.ibb.co/XrMsybqt/IMG-4103.jpg" placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7FA] text-slate-800 border border-[#E5C1D5] focus:outline-none focus:border-[#D8A3BE]">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-500 mb-1">หรืออัปโหลดรูปภาพ QR Code ใหม่ (จากเครื่อง)</label>
+                                    <input type="file" id="settingQrFileUpload" accept="image/*" onchange="handleAdminQrUpload(event)" class="w-full text-xs text-slate-500 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#F9E6EF] file:text-[#9d5c7d] hover:file:bg-[#F2D2E1] cursor-pointer">
+                                </div>
                             </div>
                         </div>
 
@@ -978,7 +1002,7 @@
                             </div>
                             <label class="flex items-center gap-2.5 bg-[#F9E6EF]/70 p-3 rounded-2xl border border-[#F2D2E1] cursor-pointer text-xs text-slate-700">
                                 <input type="checkbox" id="settingVerifyReceiverName" checked class="accent-[#D8A3BE] w-4 h-4 rounded">
-                                <span>บังคับตรวจสอบชื่อบัญชีผู้รับเงินในสลิปต้องตรงกับ <b class="text-[#9d5c7d]">"ชรินพัชร เพชรสวน"</b> และป้องกันสลิปซ้ำอัตโนมัติ</span>
+                                <span>บังคับตรวจสอบชื่อบัญชีผู้รับเงินในสลิปต้องตรงกับ <b class="text-[#be185d]">"Athittiyaporn"</b> และป้องกันสลิปซ้ำอัตโนมัติ</span>
                             </label>
                         </div>
 
@@ -1238,8 +1262,9 @@
 
         // ข้อมูลการรับเงิน & QR Code
         let paymentConfig = {
-            accountName: 'ชรินพัชร เพชรสวน เท่านั้น',
-            customQrUrl: 'https://i.ibb.co/4ZbHMydH/IMG-2351.jpg',
+            accountName: 'Athittiyaporn',
+            accountNumber: '215-1-36554-2',
+            customQrUrl: 'https://i.ibb.co/XrMsybqt/IMG-4103.jpg',
             apiMode: 'sandbox',
             apiProvider: 'slipok',
             apiUrl: '',
@@ -2147,6 +2172,10 @@
                 openAuthModal('register');
                 return;
             }
+            const amountInput = document.getElementById('topupAmountInput');
+            if (amountInput && (!amountInput.value || parseFloat(amountInput.value) < 1)) {
+                amountInput.value = 1;
+            }
             updateTopupQR();
             const modal = document.getElementById('topupModal');
             if (modal) {
@@ -2199,10 +2228,37 @@
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function(e) {
-                paymentConfig.customQrUrl = e.target.result;
-                document.getElementById('settingCustomQrUrl').value = e.target.result;
-                updateTopupQR();
-                showToast('อัปโหลดรูปภาพ QR Code ใหม่เรียบร้อยแล้วค่ะ');
+                const img = new Image();
+                img.onload = function() {
+                    // ย่อขนาดรูป QR Code อัตโนมัติเพื่อให้บันทึกลง localStorage และ Google Sheets ได้ไม่เกินลิมิต 50,000 ตัวอักษร
+                    const maxDim = 480;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > maxDim || h > maxDim) {
+                        if (w > h) {
+                            h = Math.round((h * maxDim) / w);
+                            w = maxDim;
+                        } else {
+                            w = Math.round((w * maxDim) / h);
+                            h = maxDim;
+                        }
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, w, h);
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+
+                    paymentConfig.customQrUrl = compressedDataUrl;
+                    const qrInput = document.getElementById('settingCustomQrUrl');
+                    if (qrInput) qrInput.value = compressedDataUrl;
+                    saveLocalPaymentAndSettings();
+                    updateTopupQR();
+                    syncToGoogleSheet();
+                    showToast('อัปโหลดและบันทึกรูปภาพ QR Code ใหม่เรียบร้อยแล้วค่ะ');
+                };
+                img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
@@ -2447,18 +2503,114 @@
             updateTopupQR();
         }
 
+        function copyBankAccountNumber() {
+            const accNum = (paymentConfig.accountNumber || '215-1-36554-2').trim();
+            copyTextSafe(accNum, `คัดลอกเลขบัญชี ${accNum} (${paymentConfig.accountName || 'Athittiyaporn'}) เรียบร้อยแล้วค่ะ`);
+        }
+
         function updateTopupQR() {
-            const amount = parseFloat(document.getElementById('topupAmountInput').value) || 0;
-            document.getElementById('displayQrAmount').innerText = amount.toFixed(2);
-            document.getElementById('displayBankAccountName').innerText = `ชื่อบัญชี: ${paymentConfig.accountName}`;
-            if (paymentConfig.customQrUrl) {
-                document.getElementById('promptpayQrImg').src = paymentConfig.customQrUrl;
+            const amount = parseFloat(document.getElementById('topupAmountInput')?.value) || 0;
+            const amountEl = document.getElementById('displayQrAmount');
+            const nameEl = document.getElementById('displayBankAccountName');
+            const numEl = document.getElementById('displayBankAccountNumber');
+            const qrImgEl = document.getElementById('promptpayQrImg');
+
+            if (amountEl) amountEl.innerText = amount.toFixed(2);
+            if (nameEl) nameEl.innerText = `ชื่อบัญชี: ${paymentConfig.accountName || 'Athittiyaporn'}`;
+            if (numEl) numEl.innerText = paymentConfig.accountNumber || '215-1-36554-2';
+            if (qrImgEl && paymentConfig.customQrUrl) {
+                qrImgEl.src = paymentConfig.customQrUrl;
             }
             const badge = document.getElementById('slipApiStatusBadge');
             if (badge) {
                 badge.innerText = paymentConfig.apiMode === 'live' && paymentConfig.apiUrl
                     ? `API Live (${paymentConfig.apiProvider.toUpperCase()})`
                     : `API Verify Ready`;
+            }
+        }
+
+        function saveLocalPaymentAndSettings() {
+            try {
+                const settingsPayload = {
+                    storeName: document.getElementById('settingStoreName')?.value.trim() || 'Tricher shop',
+                    storeLogoUrl: document.getElementById('settingStoreLogoUrl')?.value.trim() || 'https://i.ibb.co/BVQgTnJW/IMG-4088.jpg',
+                    announcement: document.getElementById('settingAnnouncement')?.value.trim() || '',
+                    heroDesc: document.getElementById('settingHeroDesc')?.value.trim() || '',
+                    storeStatus: document.getElementById('settingStoreStatus')?.value || 'open',
+                    rulesText: storeRulesConfig.text || '',
+                    rulesImgUrl: storeRulesConfig.imageUrl || '',
+                    paymentConfig: { ...paymentConfig }
+                };
+                localStorage.setItem('tricher_store_settings_v1', JSON.stringify(settingsPayload));
+            } catch (e) {
+                console.warn('LocalStorage save warning:', e);
+            }
+        }
+
+        function loadLocalPaymentAndSettings() {
+            try {
+                const raw = localStorage.getItem('tricher_store_settings_v1');
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+                if (saved.paymentConfig) {
+                    paymentConfig = { ...paymentConfig, ...saved.paymentConfig };
+                }
+                const accInput = document.getElementById('settingAccountName');
+                const accNumInput = document.getElementById('settingAccountNumber');
+                const qrInput = document.getElementById('settingCustomQrUrl');
+                const apiModeEl = document.getElementById('settingSlipApiMode');
+                const apiProvEl = document.getElementById('settingSlipApiProvider');
+                const apiUrlEl = document.getElementById('settingSlipApiUrl');
+                const apiKeyEl = document.getElementById('settingSlipApiKey');
+                const verifyNameEl = document.getElementById('settingVerifyReceiverName');
+
+                if (accInput && paymentConfig.accountName) accInput.value = paymentConfig.accountName;
+                if (accNumInput && paymentConfig.accountNumber) accNumInput.value = paymentConfig.accountNumber;
+                if (qrInput && paymentConfig.customQrUrl) qrInput.value = paymentConfig.customQrUrl;
+                if (apiModeEl && paymentConfig.apiMode) apiModeEl.value = paymentConfig.apiMode;
+                if (apiProvEl && paymentConfig.apiProvider) apiProvEl.value = paymentConfig.apiProvider;
+                if (apiUrlEl && paymentConfig.apiUrl !== undefined) apiUrlEl.value = paymentConfig.apiUrl;
+                if (apiKeyEl && paymentConfig.apiKey !== undefined) apiKeyEl.value = paymentConfig.apiKey;
+                if (verifyNameEl && typeof paymentConfig.verifyReceiverName === 'boolean') verifyNameEl.checked = paymentConfig.verifyReceiverName;
+
+                if (saved.storeName) {
+                    const snEl = document.getElementById('settingStoreName');
+                    if (snEl) snEl.value = saved.storeName;
+                    document.getElementById('navStoreName').innerText = saved.storeName;
+                    document.getElementById('heroStoreTitle').innerText = saved.storeName;
+                    document.getElementById('bannerStoreTitle').innerText = saved.storeName;
+                    document.getElementById('footerStoreName').innerText = saved.storeName;
+                }
+                if (saved.storeLogoUrl) {
+                    const slEl = document.getElementById('settingStoreLogoUrl');
+                    if (slEl) slEl.value = saved.storeLogoUrl;
+                    document.getElementById('navStoreLogo').innerHTML = `<img src="${saved.storeLogoUrl}" alt="${saved.storeName || 'Tricher shop'}" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F9E6EF/9d5c7d?text=Logo';" class="w-full h-full object-cover">`;
+                    document.getElementById('bannerStoreLogo').src = saved.storeLogoUrl;
+                    document.getElementById('footerStoreLogo').src = saved.storeLogoUrl;
+                }
+                if (saved.announcement) {
+                    const annEl = document.getElementById('settingAnnouncement');
+                    if (annEl) annEl.value = saved.announcement;
+                    document.getElementById('topAnnouncementBar').innerText = saved.announcement;
+                }
+                if (saved.heroDesc) {
+                    const hdEl = document.getElementById('settingHeroDesc');
+                    if (hdEl) hdEl.value = saved.heroDesc;
+                    document.getElementById('heroStoreDesc').innerText = saved.heroDesc;
+                }
+                if (typeof saved.rulesText === 'string') {
+                    storeRulesConfig.text = saved.rulesText;
+                    const rtEl = document.getElementById('settingStoreRulesText');
+                    if (rtEl) rtEl.value = saved.rulesText;
+                }
+                if (typeof saved.rulesImgUrl === 'string') {
+                    storeRulesConfig.imageUrl = saved.rulesImgUrl;
+                    const riEl = document.getElementById('settingStoreRulesImgUrl');
+                    if (riEl) riEl.value = saved.rulesImgUrl;
+                }
+                updateTopupQR();
+            } catch (e) {
+                console.warn('LocalStorage load warning:', e);
             }
         }
 
@@ -2487,8 +2639,8 @@
             const resultBox = document.getElementById('slipVerifyResultBox');
             const submitBtn = document.getElementById('btnConfirmTopupApi');
 
-            if (!amount || amount <= 0) {
-                showToast('กรุณาระบุจำนวนเงินที่ต้องการเติมค่ะ');
+            if (!amount || amount < 1) {
+                showToast('กรุณาระบุจำนวนเงินเติมขั้นต่ำ 1 บาทค่ะ');
                 return;
             }
 
@@ -2546,7 +2698,7 @@
                     verifyData = {
                         transRef: slipInfo.transRef || slipInfo.ref || `REF-${Date.now()}`,
                         amount: parseFloat(slipInfo.amount || amount),
-                        receiverName: (slipInfo.receiver && (slipInfo.receiver.displayName || slipInfo.receiver.name)) || 'ชรินพัชร เพชรสวน',
+                        receiverName: (slipInfo.receiver && (slipInfo.receiver.displayName || slipInfo.receiver.name)) || 'Athittiyaporn',
                         senderName: (slipInfo.sender && (slipInfo.sender.displayName || slipInfo.sender.name)) || currentUser.username,
                         bankName: (slipInfo.sendingBank) || 'ธนาคารไทย (Verified API)'
                     };
@@ -2562,9 +2714,9 @@
                     verifyData = {
                         transRef: `TXN${Math.floor(100000000 + Math.random() * 900000000)}`,
                         amount: amount,
-                        receiverName: 'ชรินพัชร เพชรสวน',
+                        receiverName: 'Athittiyaporn',
                         senderName: currentUser ? currentUser.username : 'Member',
-                        bankName: 'PromptPay / KBank API Verified'
+                        bankName: 'PromptPay / Bank API Verified'
                     };
                 }
 
@@ -2574,9 +2726,10 @@
                 }
                 usedSlipRefs.add(verifyData.transRef);
 
-                // ตรวจสอบชื่อบัญชีผู้รับเงิน (ชรินพัชร เพชรสวน)
-                if (paymentConfig.verifyReceiverName && !verifyData.receiverName.includes('ชรินพัชร')) {
-                    throw new Error(`ชื่อบัญชีผู้รับไม่ถูกต้อง (พบ: ${verifyData.receiverName}) กรุณาโอนเข้าบัญชี ชรินพัชร เพชรสวน เท่านั้น`);
+                // ตรวจสอบชื่อบัญชีผู้รับเงินตามที่แอดมินตั้งค่าไว้
+                const expectedCleanName = (paymentConfig.accountName || 'Athittiyaporn').replace(/เท่านั้น/g, '').trim();
+                if (paymentConfig.verifyReceiverName && expectedCleanName && !verifyData.receiverName.toLowerCase().includes(expectedCleanName.toLowerCase())) {
+                    throw new Error(`ชื่อบัญชีผู้รับไม่ถูกต้อง (พบ: ${verifyData.receiverName}) กรุณาโอนเข้าบัญชี ${paymentConfig.accountName} เท่านั้น`);
                 }
 
                 // เติมเครดิตเข้าบัญชีสำเร็จ
@@ -3405,7 +3558,11 @@
             }
 
             // บันทึกค่าการรับเงิน & QR Code
-            paymentConfig.accountName = document.getElementById('settingAccountName').value.trim() || 'ชรินพัชร เพชรสวน เท่านั้น';
+            paymentConfig.accountName = document.getElementById('settingAccountName').value.trim() || 'Athittiyaporn';
+            const accNumInput = document.getElementById('settingAccountNumber');
+            if (accNumInput) {
+                paymentConfig.accountNumber = accNumInput.value.trim() || '215-1-36554-2';
+            }
             const customUrlInput = document.getElementById('settingCustomQrUrl').value.trim();
             if (customUrlInput) {
                 paymentConfig.customQrUrl = customUrlInput;
@@ -3418,6 +3575,7 @@
             paymentConfig.apiKey = document.getElementById('settingSlipApiKey').value.trim();
             paymentConfig.verifyReceiverName = document.getElementById('settingVerifyReceiverName').checked;
 
+            saveLocalPaymentAndSettings();
             updateTopupQR();
 
             // อัปเดตชื่อร้านและรูปโลโก้ทุกจุดบนหน้าเว็บ + Meta Tag ส่งลิงก์ทันที
@@ -3553,12 +3711,127 @@
             toastMsg.innerText = message;
             toast.classList.remove('translate-y-20', 'opacity-0');
             toast.classList.add('translate-y-0', 'opacity-100');
+            if (message && (message.includes('สำเร็จ') || message.includes('เรียบร้อย'))) {
+                playCuteSound('success');
+            } else if (message && (message.includes('ไม่ถูกต้อง') || message.includes('ไม่ผ่าน') || message.includes('ไม่เพียงพอ') || message.includes('หมด'))) {
+                playCuteSound('alert');
+            }
             if (toastTimer) clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
                 toast.classList.add('translate-y-20', 'opacity-0');
                 toast.classList.remove('translate-y-0', 'opacity-100');
             }, 3200);
         }
+
+        // ================= ระบบเสียงกดน่ารักๆ (Cute Kawaii Web Audio Sound) =================
+        let isCuteSoundEnabled = true;
+        try {
+            const savedMute = localStorage.getItem('tricher_cute_sound');
+            if (savedMute === 'off') isCuteSoundEnabled = false;
+        } catch (e) {}
+
+        let sharedAudioCtx = null;
+        function getCuteAudioContext() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!sharedAudioCtx) {
+                sharedAudioCtx = new AudioCtx();
+            }
+            if (sharedAudioCtx.state === 'suspended') {
+                sharedAudioCtx.resume().catch(() => {});
+            }
+            return sharedAudioCtx;
+        }
+
+        function playCuteSound(type = 'pop') {
+            if (!isCuteSoundEnabled) return;
+            try {
+                const ctx = getCuteAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                if (type === 'success') {
+                    // เสียงกรุ๊งกริ๊งน่ารักๆ 3 โน้ต (C6 -> E6 -> G6)
+                    const notes = [1046.5, 1318.5, 1567.98];
+                    notes.forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.065);
+                        gain.gain.setValueAtTime(0.0001, now + idx * 0.065);
+                        gain.gain.exponentialRampToValueAtTime(0.08, now + idx * 0.065 + 0.015);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.065 + 0.22);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.065);
+                        osc.stop(now + idx * 0.065 + 0.24);
+                    });
+                } else if (type === 'alert') {
+                    // เสียงป๊อปนุ่มๆ 2 จังหวะเบาๆ
+                    [587.33, 493.88].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        gain.gain.setValueAtTime(0.06, now + idx * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.14);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + idx * 0.08 + 0.15);
+                    });
+                } else {
+                    // เสียงปิ๊ง-ป๊อปใสๆ เวลาแตะปุ่มหรือลิงก์
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(760, now);
+                    osc.frequency.exponentialRampToValueAtTime(1180, now + 0.075);
+
+                    gain.gain.setValueAtTime(0.0001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.075, now + 0.012);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.12);
+                }
+            } catch (e) {}
+        }
+
+        function updateCuteSoundButtonUI() {
+            const btn = document.getElementById('btnToggleCuteSound');
+            if (!btn) return;
+            btn.innerHTML = isCuteSoundEnabled
+                ? '<i data-lucide="volume-2" class="w-3.5 h-3.5 pointer-events-none"></i>'
+                : '<i data-lucide="volume-x" class="w-3.5 h-3.5 pointer-events-none opacity-60"></i>';
+            btn.title = isCuteSoundEnabled ? 'เสียงกดน่ารัก: เปิดอยู่ (คลิกเพื่อปิด)' : 'เสียงกดน่ารัก: ปิดอยู่ (คลิกเพื่อเปิด)';
+            try {
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            } catch (e) {}
+        }
+
+        function toggleCuteSound() {
+            isCuteSoundEnabled = !isCuteSoundEnabled;
+            try {
+                localStorage.setItem('tricher_cute_sound', isCuteSoundEnabled ? 'on' : 'off');
+            } catch (e) {}
+            updateCuteSoundButtonUI();
+            if (isCuteSoundEnabled) {
+                playCuteSound('success');
+                showToast('เปิดเสียงกดน่ารักๆ เรียบร้อยแล้วค่ะ');
+            } else {
+                showToast('ปิดเสียงกดเรียบร้อยแล้วค่ะ');
+            }
+        }
+
+        // ตรวจจับการกดปุ่มและเมนูทั่วทั้งเว็บเพื่อให้มีเสียงปิ๊งน่ารักๆ อัตโนมัติ
+        document.addEventListener('pointerdown', (e) => {
+            const clickable = e.target.closest('button, a, select, input[type="checkbox"], input[type="file"]');
+            if (!clickable || clickable.disabled || clickable.id === 'btnToggleCuteSound') return;
+            playCuteSound('pop');
+        }, { passive: true });
 
         // ================= ระบบเชื่อมต่อฐานข้อมูลถาวร GOOGLE SHEETS =================
         // นำลิงก์ Web App URL (ลงท้ายด้วย /exec) จาก Google Apps Script มาวางในเครื่องหมายคำพูดด้านล่างนี้ได้เลยค่ะ
@@ -3600,28 +3873,28 @@
 
             const rulesTextInput = document.getElementById('settingStoreRulesText');
             const rulesImgUrlInput = document.getElementById('settingStoreRulesImgUrl');
-            if (rulesTextInput) storeRulesConfig.text = rulesTextInput.value.trim();
-            if (rulesImgUrlInput) storeRulesConfig.imageUrl = rulesImgUrlInput.value.trim();
-            renderStoreRules();
-
-            paymentConfig.accountName = document.getElementById('settingAccountName')?.value.trim() || 'ชรินพัชร เพชรสวน เท่านั้น';
+            paymentConfig.accountName = document.getElementById('settingAccountName')?.value.trim() || 'Athittiyaporn';
+            const accNumTopInput = document.getElementById('settingAccountNumber');
+            if (accNumTopInput) {
+                paymentConfig.accountNumber = accNumTopInput.value.trim() || '215-1-36554-2';
+            }
             const customUrlInput = document.getElementById('settingCustomQrUrl')?.value.trim();
             if (customUrlInput) paymentConfig.customQrUrl = customUrlInput;
 
-            updateStoreShareMetadata(storeName, storeLogoUrl);
-            document.getElementById('navStoreName').innerText = storeName;
-            document.getElementById('heroStoreTitle').innerText = storeName;
-            document.getElementById('bannerStoreTitle').innerText = storeName;
-            document.getElementById('footerStoreName').innerText = storeName;
-            document.getElementById('navStoreLogo').innerHTML = `<img src="${storeLogoUrl}" alt="${storeName}" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F9E6EF/9d5c7d?text=Logo';" class="w-full h-full object-cover">`;
-            document.getElementById('bannerStoreLogo').src = storeLogoUrl;
-            document.getElementById('footerStoreLogo').src = storeLogoUrl;
-            if (announcement) document.getElementById('topAnnouncementBar').innerText = announcement;
-            if (heroDesc) document.getElementById('heroStoreDesc').innerText = heroDesc;
+            // บันทึกค่า API ตรวจสอบสลิปด้วยเมื่อกดปุ่ม "บันทึกทั้งหมด"
+            const apiModeEl = document.getElementById('settingSlipApiMode');
+            const apiProvEl = document.getElementById('settingSlipApiProvider');
+            const apiUrlEl = document.getElementById('settingSlipApiUrl');
+            const apiKeyEl = document.getElementById('settingSlipApiKey');
+            const verifyNameEl = document.getElementById('settingVerifyReceiverName');
+            if (apiModeEl) paymentConfig.apiMode = apiModeEl.value;
+            if (apiProvEl) paymentConfig.apiProvider = apiProvEl.value;
+            if (apiUrlEl) paymentConfig.apiUrl = apiUrlEl.value.trim();
+            if (apiKeyEl) paymentConfig.apiKey = apiKeyEl.value.trim();
+            if (verifyNameEl) paymentConfig.verifyReceiverName = verifyNameEl.checked;
 
-            renderCategories();
-            renderProducts();
-            renderAdminProducts();
+            saveLocalPaymentAndSettings();
+            updateTopupQR();
             renderAdminMailAccounts();
 
             if (!googleScriptWebAppUrl) {
@@ -3641,16 +3914,16 @@
                 // ป้องกันรูปภาพ Base64 ขนาดใหญ่เกิน 50,000 ตัวอักษรที่ Google Sheets จำกัดต่อ 1 ช่อง
                 const sanitizedProducts = productsData.map(p => ({
                     ...p,
-                    imageUrl: (p.imageUrl && p.imageUrl.length > 40000)
+                    imageUrl: (p.imageUrl && p.imageUrl.length > 48000)
                         ? `https://placehold.co/400x220/F9E6EF/9d5c7d?text=${encodeURIComponent(p.name)}`
                         : p.imageUrl
                 }));
 
-                const safeQrUrl = (paymentConfig.customQrUrl && paymentConfig.customQrUrl.length > 40000)
-                    ? 'https://i.ibb.co/4ZbHMydH/IMG-2351.jpg'
+                const safeQrUrl = (paymentConfig.customQrUrl && paymentConfig.customQrUrl.length > 48000)
+                    ? 'https://i.ibb.co/XrMsybqt/IMG-4103.jpg'
                     : paymentConfig.customQrUrl;
 
-                const safeRulesImgUrl = (storeRulesConfig.imageUrl && storeRulesConfig.imageUrl.length > 40000)
+                const safeRulesImgUrl = (storeRulesConfig.imageUrl && storeRulesConfig.imageUrl.length > 48000)
                     ? ''
                     : storeRulesConfig.imageUrl;
 
@@ -3663,7 +3936,13 @@
                     rulesText: storeRulesConfig.text || '',
                     rulesImgUrl: safeRulesImgUrl,
                     accountName: paymentConfig.accountName,
+                    accountNumber: paymentConfig.accountNumber,
                     customQrUrl: safeQrUrl,
+                    apiMode: paymentConfig.apiMode,
+                    apiProvider: paymentConfig.apiProvider,
+                    apiUrl: paymentConfig.apiUrl,
+                    apiKey: paymentConfig.apiKey,
+                    verifyReceiverName: paymentConfig.verifyReceiverName,
                     totalSold: totalSold
                 };
 
@@ -3804,12 +4083,51 @@
                             if (rulesImgEl) rulesImgEl.value = s.rulesImgUrl;
                         }
                         renderStoreRules();
-                        if (s.accountName) paymentConfig.accountName = s.accountName;
-                        if (s.customQrUrl && s.customQrUrl.startsWith('http')) {
-                            paymentConfig.customQrUrl = s.customQrUrl;
-                            const qrInputEl = document.getElementById('settingCustomQrUrl');
-                            if (qrInputEl) qrInputEl.value = s.customQrUrl;
+                        if (s.accountName) {
+                            paymentConfig.accountName = s.accountName;
+                            const accInputEl = document.getElementById('settingAccountName');
+                            if (accInputEl) accInputEl.value = s.accountName;
                         }
+                        if (s.accountNumber) {
+                            paymentConfig.accountNumber = s.accountNumber;
+                            const accNumInputEl = document.getElementById('settingAccountNumber');
+                            if (accNumInputEl) accNumInputEl.value = s.accountNumber;
+                        }
+                        // ใช้รูป QR Code ลิงก์ใหม่ https://i.ibb.co/XrMsybqt/IMG-4103.jpg เสมอหากชีตยังเป็นลิงก์เก่า
+                        const validSheetQr = (s.customQrUrl && !s.customQrUrl.includes('IMG-4090') && (s.customQrUrl.startsWith('http') || s.customQrUrl.startsWith('data:image/')))
+                            ? s.customQrUrl
+                            : 'https://i.ibb.co/XrMsybqt/IMG-4103.jpg';
+                        paymentConfig.customQrUrl = validSheetQr;
+                        const qrInputEl = document.getElementById('settingCustomQrUrl');
+                        if (qrInputEl) qrInputEl.value = validSheetQr;
+
+                        if (s.apiMode) {
+                            paymentConfig.apiMode = s.apiMode;
+                            const apiModeEl = document.getElementById('settingSlipApiMode');
+                            if (apiModeEl) apiModeEl.value = s.apiMode;
+                        }
+                        if (s.apiProvider) {
+                            paymentConfig.apiProvider = s.apiProvider;
+                            const apiProvEl = document.getElementById('settingSlipApiProvider');
+                            if (apiProvEl) apiProvEl.value = s.apiProvider;
+                        }
+                        if (typeof s.apiUrl === 'string') {
+                            paymentConfig.apiUrl = s.apiUrl;
+                            const apiUrlEl = document.getElementById('settingSlipApiUrl');
+                            if (apiUrlEl) apiUrlEl.value = s.apiUrl;
+                        }
+                        if (typeof s.apiKey === 'string') {
+                            paymentConfig.apiKey = s.apiKey;
+                            const apiKeyEl = document.getElementById('settingSlipApiKey');
+                            if (apiKeyEl) apiKeyEl.value = s.apiKey;
+                        }
+                        if (typeof s.verifyReceiverName === 'boolean') {
+                            paymentConfig.verifyReceiverName = s.verifyReceiverName;
+                            const verifyNameEl = document.getElementById('settingVerifyReceiverName');
+                            if (verifyNameEl) verifyNameEl.checked = s.verifyReceiverName;
+                        }
+                        saveLocalPaymentAndSettings();
+                        updateTopupQR();
                     }
 
                     renderCategories();
@@ -3842,7 +4160,19 @@
             if (gsInput && googleScriptWebAppUrl) {
                 gsInput.value = googleScriptWebAppUrl;
             }
-            updateStoreShareMetadata('Tricher shop', 'https://i.ibb.co/BVQgTnJW/IMG-4088.jpg');
+            loadLocalPaymentAndSettings();
+            paymentConfig.customQrUrl = 'https://i.ibb.co/XrMsybqt/IMG-4103.jpg';
+            const initQrInput = document.getElementById('settingCustomQrUrl');
+            if (initQrInput) initQrInput.value = 'https://i.ibb.co/XrMsybqt/IMG-4103.jpg';
+            const initQrImg = document.getElementById('promptpayQrImg');
+            if (initQrImg) initQrImg.src = 'https://i.ibb.co/XrMsybqt/IMG-4103.jpg';
+            saveLocalPaymentAndSettings();
+            updateTopupQR();
+            updateStoreShareMetadata(
+                document.getElementById('settingStoreName')?.value || 'Tricher shop',
+                document.getElementById('settingStoreLogoUrl')?.value || 'https://i.ibb.co/BVQgTnJW/IMG-4088.jpg'
+            );
+            updateCuteSoundButtonUI();
             updateAuthUI();
             updateStoreStatsDisplay();
             renderStoreRules();
