@@ -169,6 +169,12 @@
 
             <!-- ส่วนสมาชิก & ยอดเงิน & ปุ่ม Admin -->
             <div class="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
+                <!-- ปุ่มเล่น-หยุดเพลงประกอบเว็บ (6 in the morning - ฉันจะพาเธอไป) -->
+                <button type="button" id="btnToggleBgMusic" onclick="toggleBgMusic()" class="bg-[#F9E6EF] hover:bg-[#F2D2E1] border border-[#E5C1D5] text-[#9d5c7d] px-2.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer flex items-center gap-1 shadow-2xs shrink-0" title="เปิด/ปิดเพลงประกอบเว็บ">
+                    <i data-lucide="music" class="w-3.5 h-3.5 pointer-events-none"></i>
+                    <span id="bgMusicStatusLabel" class="hidden sm:inline pointer-events-none text-[11px]">เพลง</span>
+                </button>
+
                 <!-- ปุ่มเปิด-ปิดเสียงกดน่ารักๆ -->
                 <button type="button" id="btnToggleCuteSound" onclick="toggleCuteSound()" class="bg-[#F9E6EF] hover:bg-[#F2D2E1] border border-[#E5C1D5] text-[#9d5c7d] p-1.5 rounded-full text-xs font-medium transition cursor-pointer flex items-center justify-center shadow-2xs shrink-0" title="เปิด/ปิดเสียงกดน่ารักๆ">
                     <i data-lucide="volume-2" class="w-3.5 h-3.5 pointer-events-none"></i>
@@ -904,6 +910,27 @@
                             <textarea id="settingHeroDesc" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7FA] text-slate-800 border border-[#F2D2E1] focus:outline-none focus:border-[#D8A3BE]">ร้านขายแอพพรี</textarea>
                         </div>
 
+                        <!-- ตั้งค่าเพลงประกอบเว็บไซต์ (Background Music) -->
+                        <div class="pt-3 border-t border-[#F2D2E1] space-y-3">
+                            <div class="flex items-center justify-between flex-wrap gap-1">
+                                <h5 class="font-cute font-bold text-sm text-[#9d5c7d] flex items-center gap-1.5">
+                                    <i data-lucide="music" class="w-4 h-4"></i>
+                                    <span>ตั้งค่าเพลงประกอบเว็บไซต์ (6 in the morning - ฉันจะพาเธอไป)</span>
+                                </h5>
+                                <span class="text-[11px] text-slate-400">เล่นอัตโนมัติเมื่อลูกค้าแตะหน้าเว็บ</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-500 mb-1">ลิงก์ไฟล์เพลง MP3 / Audio URL (เว้นว่างเพื่อใช้ทำนอง 6 in the morning ในตัว)</label>
+                                    <input type="url" id="settingBgMusicUrl" placeholder="https://.../song.mp3 (ไม่ใส่จะเล่นทำนองเพลงในตัวอัตโนมัติ)" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7FA] text-slate-800 border border-[#E5C1D5] focus:outline-none focus:border-[#D8A3BE] text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-500 mb-1">หรือเลือกไฟล์เสียงจากเครื่อง (.mp3 / .m4a / .wav)</label>
+                                    <input type="file" id="settingBgMusicFile" accept="audio/*" onchange="handleAdminBgMusicFile(event)" class="w-full text-xs text-slate-500 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#F9E6EF] file:text-[#9d5c7d] hover:file:bg-[#F2D2E1] cursor-pointer">
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- ตั้งค่ากฎของร้าน (ข้อความกฎ + ลิงก์รูปกฎ / อัปโหลดรูปกฎ) -->
                         <div class="pt-3 border-t border-[#F2D2E1] space-y-3">
                             <div class="flex items-center justify-between flex-wrap gap-1">
@@ -1203,6 +1230,9 @@
             <span id="toastMessage" class="font-medium leading-snug">แจ้งเตือนระบบ</span>
         </div>
     </div>
+
+    <!-- Audio Element สำหรับไฟล์เพลงหากแอดมินแนบลิงก์ MP3 -->
+    <audio id="bgMusicAudioEl" loop preload="auto" class="hidden"></audio>
 
     <script>
         // รายการหมวดหมู่สินค้า (แอดมินสามารถเพิ่ม-ลบเองได้)
@@ -2537,6 +2567,7 @@
                     announcement: document.getElementById('settingAnnouncement')?.value.trim() || '',
                     heroDesc: document.getElementById('settingHeroDesc')?.value.trim() || '',
                     storeStatus: document.getElementById('settingStoreStatus')?.value || 'open',
+                    bgMusicUrl: (bgMusicCustomUrl && bgMusicCustomUrl.length < 2000000) ? bgMusicCustomUrl : '',
                     rulesText: storeRulesConfig.text || '',
                     rulesImgUrl: storeRulesConfig.imageUrl || '',
                     paymentConfig: { ...paymentConfig }
@@ -2598,6 +2629,11 @@
                     const hdEl = document.getElementById('settingHeroDesc');
                     if (hdEl) hdEl.value = saved.heroDesc;
                     document.getElementById('heroStoreDesc').innerText = saved.heroDesc;
+                }
+                if (typeof saved.bgMusicUrl === 'string' && saved.bgMusicUrl) {
+                    bgMusicCustomUrl = saved.bgMusicUrl;
+                    const bmEl = document.getElementById('settingBgMusicUrl');
+                    if (bmEl && !saved.bgMusicUrl.startsWith('data:')) bmEl.value = saved.bgMusicUrl;
                 }
                 if (typeof saved.rulesText === 'string') {
                     storeRulesConfig.text = saved.rulesText;
@@ -3542,6 +3578,19 @@
             const heroDesc = document.getElementById('settingHeroDesc').value.trim();
             const status = document.getElementById('settingStoreStatus').value;
 
+            // บันทึกเพลงประกอบเว็บ (ลิงก์ MP3 หากระบุ)
+            const bgMusicUrlInput = document.getElementById('settingBgMusicUrl');
+            if (bgMusicUrlInput) {
+                const newUrl = bgMusicUrlInput.value.trim();
+                if (newUrl !== bgMusicCustomUrl) {
+                    bgMusicCustomUrl = newUrl;
+                    if (isBgMusicPlaying) {
+                        stopBgMusic();
+                        startBgMusic();
+                    }
+                }
+            }
+
             // บันทึกกฎของร้าน (ข้อความกฎ + ลิงก์รูปกฎ)
             const rulesTextInput = document.getElementById('settingStoreRulesText');
             const rulesImgUrlInput = document.getElementById('settingStoreRulesImgUrl');
@@ -3724,6 +3773,216 @@
             }, 3200);
         }
 
+        // ================= ระบบเพลงประกอบเว็บ "6 in the morning - ฉันจะพาเธอไป" =================
+        let bgMusicCustomUrl = '';
+        let isBgMusicEnabled = true;
+        let isBgMusicPlaying = false;
+        let bgMusicTimer = null;
+        let bgMusicStep = 0;
+
+        try {
+            const savedMusicPref = localStorage.getItem('tricher_bg_music_pref');
+            if (savedMusicPref === 'off') isBgMusicEnabled = false;
+        } catch (e) {}
+
+        // ทำนอง & คอร์ดท่อนฮุค "6 in the morning - ฉันจะพาเธอไป" (Key F Major / 86 BPM Lo-Fi Kawaii Synth)
+        // Tempo: 1 beat = 0.697s, 1 eighth note = 0.348s (348ms)
+        const SIX_IN_MORNING_STEP_MS = 348;
+        const SIX_IN_MORNING_SEQUENCE = [
+            // Bar 1 (Fmaj7: "ฉันจะพาเธอไป") -> A4, C5, D5, F5, D5, C5
+            { note: 440.00, dur: 0.32, chord: [174.61, 220.00, 261.63, 329.63] }, // A4 + Fmaj7
+            { note: 523.25, dur: 0.32 },                                         // C5
+            { note: 587.33, dur: 0.32 },                                         // D5
+            { note: 698.46, dur: 0.65 },                                         // F5
+            { note: null },
+            { note: 587.33, dur: 0.32 },                                         // D5
+            { note: 523.25, dur: 0.65 },                                         // C5
+            { note: null },
+
+            // Bar 2 (Em7: "ในที่ๆ มีแค่เราสองคน") -> G4, A4, C5, D5, C5, A4, G4
+            { note: 392.00, dur: 0.32, chord: [164.81, 196.00, 246.94, 293.66] }, // G4 + Em7
+            { note: 440.00, dur: 0.32 },                                         // A4
+            { note: 523.25, dur: 0.32 },                                         // C5
+            { note: 587.33, dur: 0.32 },                                         // D5
+            { note: 523.25, dur: 0.32 },                                         // C5
+            { note: 440.00, dur: 0.32 },                                         // A4
+            { note: 392.00, dur: 0.65 },                                         // G4
+            { note: null },
+
+            // Bar 3 (Dm7: "เปิดเพลงเบาๆ คลอไปในตอนเช้า") -> F4, A4, C5, D5, F5, E5, C5
+            { note: 349.23, dur: 0.32, chord: [146.83, 174.61, 220.00, 261.63] }, // F4 + Dm7
+            { note: 440.00, dur: 0.32 },                                         // A4
+            { note: 523.25, dur: 0.32 },                                         // C5
+            { note: 587.33, dur: 0.32 },                                         // D5
+            { note: 698.46, dur: 0.32 },                                         // F5
+            { note: 659.25, dur: 0.32 },                                         // E5
+            { note: 523.25, dur: 0.65 },                                         // C5
+            { note: null },
+
+            // Bar 4 (Cmaj7 / C6: "Six in the morning...") -> D5, E5, G5, E5, D5, C5
+            { note: 587.33, dur: 0.32, chord: [130.81, 196.00, 246.94, 329.63] }, // D5 + Cmaj7
+            { note: 659.25, dur: 0.32 },                                         // E5
+            { note: 783.99, dur: 0.65 },                                         // G5
+            { note: null },
+            { note: 659.25, dur: 0.32 },                                         // E5
+            { note: 587.33, dur: 0.32 },                                         // D5
+            { note: 523.25, dur: 0.68 },                                         // C5
+            { note: null }
+        ];
+
+        function playSoftBellNote(ctx, freq, durationSec, volume = 0.038) {
+            if (!ctx || !freq) return;
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const subOsc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            subOsc.type = 'triangle';
+            subOsc.frequency.setValueAtTime(freq * 2, now);
+
+            const subGain = ctx.createGain();
+            subGain.gain.setValueAtTime(volume * 0.18, now);
+            subGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec * 0.6);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(volume, now + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec + 0.25);
+
+            osc.connect(gain);
+            subOsc.connect(subGain);
+            subGain.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(now);
+            subOsc.start(now);
+            osc.stop(now + durationSec + 0.28);
+            subOsc.stop(now + durationSec + 0.28);
+        }
+
+        function playWarmPadChord(ctx, freqs, durationSec = 2.6) {
+            if (!ctx || !Array.isArray(freqs)) return;
+            const now = ctx.currentTime;
+            freqs.forEach(freq => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.exponentialRampToValueAtTime(0.013, now + 0.18);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + durationSec + 0.05);
+            });
+        }
+
+        function updateBgMusicButtonUI() {
+            const btn = document.getElementById('btnToggleBgMusic');
+            const label = document.getElementById('bgMusicStatusLabel');
+            if (!btn) return;
+            if (isBgMusicPlaying) {
+                btn.className = 'bg-gradient-to-r from-[#D8A3BE] to-[#E5C1D5] text-slate-900 border border-[#D8A3BE] px-2.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer flex items-center gap-1 shadow-2xs shrink-0';
+                btn.innerHTML = '<i data-lucide="music" class="w-3.5 h-3.5 pointer-events-none animate-pulse"></i><span id="bgMusicStatusLabel" class="hidden sm:inline pointer-events-none text-[11px]">กำลังเล่น</span>';
+            } else {
+                btn.className = 'bg-[#F9E6EF] hover:bg-[#F2D2E1] border border-[#E5C1D5] text-[#9d5c7d] px-2.5 py-1.5 rounded-full text-xs font-semibold transition cursor-pointer flex items-center gap-1 shadow-2xs shrink-0 opacity-80';
+                btn.innerHTML = '<i data-lucide="music" class="w-3.5 h-3.5 pointer-events-none"></i><span id="bgMusicStatusLabel" class="hidden sm:inline pointer-events-none text-[11px]">เปิดเพลง</span>';
+            }
+            if (label) label.innerText = isBgMusicPlaying ? 'กำลังเล่น' : 'เปิดเพลง';
+            try {
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            } catch (e) {}
+        }
+
+        function startBgMusic() {
+            if (!isBgMusicEnabled || isBgMusicPlaying) return;
+            const audioEl = document.getElementById('bgMusicAudioEl');
+
+            if (bgMusicCustomUrl && audioEl) {
+                audioEl.src = bgMusicCustomUrl;
+                audioEl.volume = 0.35;
+                audioEl.play().then(() => {
+                    isBgMusicPlaying = true;
+                    updateBgMusicButtonUI();
+                }).catch(() => {
+                    // หากติด Autoplay Policy จะเริ่มเล่นทันทีเมื่อผู้ใช้แตะหน้าจอ
+                });
+                return;
+            }
+
+            const ctx = getCuteAudioContext();
+            if (!ctx) return;
+            if (ctx.state === 'suspended') {
+                ctx.resume().catch(() => {});
+            }
+
+            isBgMusicPlaying = true;
+            updateBgMusicButtonUI();
+
+            const tickStep = () => {
+                if (!isBgMusicPlaying) return;
+                const item = SIX_IN_MORNING_SEQUENCE[bgMusicStep % SIX_IN_MORNING_SEQUENCE.length];
+                if (item.chord) {
+                    playWarmPadChord(ctx, item.chord, 2.7);
+                }
+                if (item.note) {
+                    playSoftBellNote(ctx, item.note, item.dur || 0.32, 0.036);
+                }
+                bgMusicStep = (bgMusicStep + 1) % SIX_IN_MORNING_SEQUENCE.length;
+            };
+
+            tickStep();
+            bgMusicTimer = setInterval(tickStep, SIX_IN_MORNING_STEP_MS);
+        }
+
+        function stopBgMusic() {
+            isBgMusicPlaying = false;
+            if (bgMusicTimer) {
+                clearInterval(bgMusicTimer);
+                bgMusicTimer = null;
+            }
+            const audioEl = document.getElementById('bgMusicAudioEl');
+            if (audioEl) {
+                audioEl.pause();
+            }
+            updateBgMusicButtonUI();
+        }
+
+        function toggleBgMusic() {
+            if (isBgMusicPlaying) {
+                isBgMusicEnabled = false;
+                try { localStorage.setItem('tricher_bg_music_pref', 'off'); } catch (e) {}
+                stopBgMusic();
+                showToast('ปิดเพลงประกอบเว็บเรียบร้อยแล้วค่ะ');
+            } else {
+                isBgMusicEnabled = true;
+                try { localStorage.setItem('tricher_bg_music_pref', 'on'); } catch (e) {}
+                startBgMusic();
+                showToast('กำลังเล่นเพลง 6 in the morning - ฉันจะพาเธอไป');
+            }
+        }
+
+        function handleAdminBgMusicFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                bgMusicCustomUrl = e.target.result;
+                const urlInput = document.getElementById('settingBgMusicUrl');
+                if (urlInput) urlInput.value = '';
+                stopBgMusic();
+                isBgMusicEnabled = true;
+                startBgMusic();
+                showToast(`อัปโหลดและเล่นเพลง "${file.name}" เรียบร้อยแล้วค่ะ`);
+            };
+            reader.readAsDataURL(file);
+        }
+
         // ================= ระบบเสียงกดน่ารักๆ (Cute Kawaii Web Audio Sound) =================
         let isCuteSoundEnabled = true;
         try {
@@ -3827,8 +4086,11 @@
             }
         }
 
-        // ตรวจจับการกดปุ่มและเมนูทั่วทั้งเว็บเพื่อให้มีเสียงปิ๊งน่ารักๆ อัตโนมัติ
+        // เริ่มเล่นเพลงประกอบเว็บอัตโนมัติทันทีที่มีการแตะครั้งแรกบนหน้าเว็บ (รองรับกฎ Autoplay ของเบราว์เซอร์มือถือและคอม)
         document.addEventListener('pointerdown', (e) => {
+            if (isBgMusicEnabled && !isBgMusicPlaying && !e.target.closest('#btnToggleBgMusic')) {
+                startBgMusic();
+            }
             const clickable = e.target.closest('button, a, select, input[type="checkbox"], input[type="file"]');
             if (!clickable || clickable.disabled || clickable.id === 'btnToggleCuteSound') return;
             playCuteSound('pop');
@@ -3934,6 +4196,7 @@
                     storeLogoUrl: document.getElementById('settingStoreLogoUrl')?.value || 'https://i.ibb.co/BVQgTnJW/IMG-4088.jpg',
                     announcement: document.getElementById('settingAnnouncement')?.value || '',
                     heroDesc: document.getElementById('settingHeroDesc')?.value || 'ร้านขายแอพพรี',
+                    bgMusicUrl: (bgMusicCustomUrl && bgMusicCustomUrl.startsWith('http')) ? bgMusicCustomUrl : '',
                     rulesText: storeRulesConfig.text || '',
                     rulesImgUrl: safeRulesImgUrl,
                     accountName: paymentConfig.accountName,
@@ -4073,6 +4336,11 @@
                             document.getElementById('footerStoreLogo').src = s.storeLogoUrl;
                             updateStoreShareMetadata(s.storeName || document.getElementById('settingStoreName')?.value, s.storeLogoUrl);
                         }
+                        if (typeof s.bgMusicUrl === 'string' && s.bgMusicUrl) {
+                            bgMusicCustomUrl = s.bgMusicUrl;
+                            const bmInputEl = document.getElementById('settingBgMusicUrl');
+                            if (bmInputEl) bmInputEl.value = s.bgMusicUrl;
+                        }
                         if (typeof s.rulesText === 'string') {
                             storeRulesConfig.text = s.rulesText;
                             const rulesTextEl = document.getElementById('settingStoreRulesText');
@@ -4173,7 +4441,11 @@
                 document.getElementById('settingStoreName')?.value || 'Tricher shop',
                 document.getElementById('settingStoreLogoUrl')?.value || 'https://i.ibb.co/BVQgTnJW/IMG-4088.jpg'
             );
+            updateBgMusicButtonUI();
             updateCuteSoundButtonUI();
+            if (isBgMusicEnabled) {
+                startBgMusic();
+            }
             updateAuthUI();
             updateStoreStatsDisplay();
             renderStoreRules();
