@@ -520,8 +520,8 @@
                 <div class="w-12 h-12 rounded-2xl bg-[#F9E6EF] border border-[#F2D2E1] text-[#9d5c7d] flex items-center justify-center mx-auto mb-1">
                     <i data-lucide="qr-code" class="w-6 h-6"></i>
                 </div>
-                <h3 class="font-cute text-xl font-bold text-slate-800">เติมเงินเข้าระบบอัตโนมัติ</h3>
-                <p class="text-xs text-slate-500">เลือกหรือระบุยอดเงิน เพื่อสร้าง QR Code พร้อมเพย์</p>
+                <h3 class="font-cute text-xl font-bold text-slate-800">แจ้งโอนเงิน & แนบสลิปเติมเครดิต</h3>
+                <p class="text-xs text-slate-500">โอนเงินเข้าบัญชีด้านล่าง แล้วแนบสลิปเพื่อให้แอดมินตรวจสอบและอนุมัติยอดค่ะ</p>
             </div>
 
             <!-- ปุ่มเลือกจำนวนเงินด่วน -->
@@ -571,19 +571,19 @@
             <!-- อัปโหลดสลิปเพื่อยืนยัน -->
             <div class="space-y-2.5 pt-1">
                 <div class="flex items-center justify-between text-xs">
-                    <label class="font-medium text-slate-600">แนบสลิปโอนเงินเพื่อตรวจสอบผ่าน API</label>
-                    <span id="slipApiStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-[#F9E6EF] text-[#9d5c7d] border border-[#E5C1D5] font-medium">API Ready</span>
+                    <label class="font-medium text-slate-600">แนบสลิปโอนเงินเพื่อให้แอดมินตรวจสอบ</label>
+                    <span id="slipApiStatusBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-[#F9E6EF] text-[#9d5c7d] border border-[#E5C1D5] font-medium">แอดมินอนุมัติยอด</span>
                 </div>
                 <input type="file" id="slipFileInput" accept="image/*" onchange="previewSelectedSlip(event)" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#F9E6EF] file:text-[#9d5c7d] hover:file:bg-[#F2D2E1] cursor-pointer">
                 
-                <!-- กล่องแสดงสถานะการตรวจสอบสลิป API -->
+                <!-- กล่องแสดงสถานะการส่งสลิป -->
                 <div id="slipVerifyResultBox" class="hidden bg-white p-3 rounded-2xl border border-[#E5C1D5] text-xs space-y-1.5">
-                    <!-- แสดงผลลัพธ์จาก API -->
+                    <!-- แสดงผลลัพธ์การแจ้งโอน -->
                 </div>
 
                 <button id="btnConfirmTopupApi" onclick="confirmTopupWithQR()" class="w-full btn-cute bg-[#D8A3BE] text-slate-900 py-2.5 rounded-2xl text-sm font-semibold cursor-pointer flex items-center justify-center gap-1.5">
-                    <i data-lucide="shield-check" class="w-4 h-4"></i>
-                    <span>ส่งสลิปตรวจสอบผ่าน API</span>
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>ส่งสลิปแจ้งแอดมินอนุมัติยอด</span>
                 </button>
             </div>
         </div>
@@ -633,6 +633,10 @@
                     <i data-lucide="bar-chart-3" class="w-4 h-4 pointer-events-none"></i>
                     <span class="pointer-events-none">สรุปยอดขาย</span>
                 </button>
+                <button type="button" onclick="switchAdminTab('topups', this)" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#FDF7FA] text-slate-600 border border-[#F2D2E1] hover:border-[#D8A3BE] cursor-pointer whitespace-nowrap flex items-center gap-1.5">
+                    <i data-lucide="wallet" class="w-4 h-4 pointer-events-none"></i>
+                    <span class="pointer-events-none">อนุมัติเติมเงิน (<span id="adminPendingTopupCount">0</span>)</span>
+                </button>
                 <button type="button" onclick="switchAdminTab('products', this)" class="admin-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#FDF7FA] text-slate-600 border border-[#F2D2E1] hover:border-[#D8A3BE] cursor-pointer whitespace-nowrap flex items-center gap-1.5">
                     <i data-lucide="package" class="w-4 h-4 pointer-events-none"></i>
                     <span class="pointer-events-none">จัดการสินค้า & การส่งรหัส</span>
@@ -674,9 +678,9 @@
                             <span class="text-[11px] text-slate-400">จากคำสั่งซื้อสำเร็จ</span>
                         </div>
                         <div class="bg-white p-4 rounded-2xl border border-[#E5C1D5] space-y-1 shadow-2xs">
-                            <span class="text-xs text-slate-500">ยอดเติมเงินเข้าระบบ</span>
+                            <span class="text-xs text-slate-500">ยอดเติมเงินที่อนุมัติแล้ว</span>
                             <p id="adminSummaryTopup" class="font-cute text-xl sm:text-2xl font-bold text-[#9d5c7d]">0.00 ฿</p>
-                            <span class="text-[11px] text-slate-400">สลิปผ่าน API ทั้งหมด</span>
+                            <span class="text-[11px] text-slate-400">รายการที่แอดมินอนุมัติ</span>
                         </div>
                         <div class="bg-white p-4 rounded-2xl border border-[#F2D2E1] space-y-1 shadow-2xs">
                             <span class="text-xs text-slate-500">จำนวนออเดอร์สำเร็จ</span>
@@ -700,10 +704,30 @@
                         </div>
 
                         <div class="bg-white p-4 rounded-3xl border border-[#E5C1D5] space-y-3 shadow-2xs">
-                            <h5 class="font-cute font-bold text-sm text-[#9d5c7d]">ประวัติการเติมเงินผ่านสลิปล่าสุด</h5>
+                            <h5 class="font-cute font-bold text-sm text-[#9d5c7d]">ประวัติการเติมเงินล่าสุด</h5>
                             <div id="adminTopupLogsList" class="space-y-2 text-xs max-h-52 overflow-y-auto">
                                 <p class="text-slate-400 text-center py-6">ยังไม่มีรายการเติมเงินเข้ามาในขณะนี้ค่ะ</p>
                             </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab ใหม่: อนุมัติรายการเติมเงินของลูกค้า (Admin Manual Approval) -->
+                <div id="adminTab-topups" class="hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h4 class="font-cute font-bold text-lg text-[#9d5c7d]">ตรวจสอบสลิปและอนุมัติยอดเติมเงิน</h4>
+                            <p class="text-xs text-slate-500">ตรวจสอบรูปภาพสลิปโอนเงินของลูกค้า แล้วกดปุ่มอนุมัติเพื่อเพิ่มเครดิตให้ลูกค้าทันที</p>
+                        </div>
+                        <button type="button" onclick="syncFromGoogleSheet(true)" class="px-3.5 py-1.5 rounded-xl bg-[#F9E6EF] hover:bg-[#F2D2E1] text-[#9d5c7d] border border-[#E5C1D5] text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 transition">
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            <span>รีเฟรชรายการสลิป</span>
+                        </button>
+                    </div>
+
+                    <div id="adminTopupApprovalList" class="space-y-3">
+                        <div class="text-center py-8 text-slate-400 bg-white rounded-2xl border border-dashed border-[#E5C1D5] text-xs">
+                            ยังไม่มีรายการแจ้งโอนเงินเข้ามาในขณะนี้ค่ะ
                         </div>
                     </div>
                 </div>
@@ -2553,9 +2577,7 @@
             }
             const badge = document.getElementById('slipApiStatusBadge');
             if (badge) {
-                badge.innerText = paymentConfig.apiMode === 'live' && paymentConfig.apiUrl
-                    ? `API Live (${paymentConfig.apiProvider.toUpperCase()})`
-                    : `API Verify Ready`;
+                badge.innerText = 'แอดมินอนุมัติยอด';
             }
         }
 
@@ -2669,7 +2691,46 @@
             `;
         }
 
+        function compressSlipImageForStorage(file) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const maxDim = 540;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w > h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', 0.75));
+                    };
+                    img.onerror = () => resolve('');
+                    img.src = e.target.result;
+                };
+                reader.onerror = () => resolve('');
+                reader.readAsDataURL(file);
+            });
+        }
+
         async function confirmTopupWithQR() {
+            if (!currentUser) {
+                showToast('กรุณาเข้าสู่ระบบก่อนแจ้งเติมเงินนะคะ');
+                openAuthModal('login');
+                return;
+            }
+
             const amount = parseFloat(document.getElementById('topupAmountInput').value);
             const fileInput = document.getElementById('slipFileInput');
             const slipFile = fileInput.files[0];
@@ -2682,140 +2743,85 @@
             }
 
             if (!slipFile) {
-                showToast('กรุณาแนบรูปภาพสลิปโอนเงินก่อนกดตรวจสอบค่ะ');
+                showToast('กรุณาแนบรูปภาพสลิปโอนเงินก่อนกดแจ้งแอดมินค่ะ');
                 return;
             }
 
-            // แสดงสถานะกำลังเชื่อมต่อ API ตรวจสอบสลิป
+            const fileSignature = `${slipFile.name}_${slipFile.size}_${slipFile.lastModified}`;
+            if (usedSlipRefs.has(fileSignature)) {
+                showToast('สลิปใบนี้ถูกส่งแจ้งโอนเข้าระบบไปแล้วค่ะ กรุณารอแอดมินตรวจสอบนะคะ');
+                return;
+            }
+
             submitBtn.disabled = true;
             submitBtn.classList.add('opacity-70', 'cursor-wait');
-            submitBtn.innerHTML = `<span>กำลังส่งสลิปตรวจสอบผ่าน API...</span>`;
+            submitBtn.innerHTML = `<span>กำลังส่งสลิปให้แอดมินตรวจสอบ...</span>`;
 
             resultBox.classList.remove('hidden');
             resultBox.className = 'bg-white p-3.5 rounded-2xl border border-[#D8A3BE] text-xs space-y-1.5';
             resultBox.innerHTML = `
                 <div class="flex items-center gap-2 text-[#9d5c7d] font-semibold">
                     <span class="w-2 h-2 rounded-full bg-[#D8A3BE] animate-ping"></span>
-                    <span>กำลังอ่าน QR Code และตรวจสอบข้อมูลสลิปกับธนาคาร...</span>
+                    <span>กำลังอัปโหลดสลิปเข้าระบบเพื่อรอแอดมินอนุมัติ...</span>
                 </div>
             `;
 
             try {
-                let verifyData = null;
+                const compressedSlipDataUrl = await compressSlipImageForStorage(slipFile);
+                usedSlipRefs.add(fileSignature);
 
-                if (paymentConfig.apiMode === 'live' && paymentConfig.apiUrl) {
-                    // เชื่อมต่อ REST API ตรวจสอบสลิปจริง (เช่น SlipOK / EasySlip / Custom API)
-                    const formData = new FormData();
-                    formData.append('files', slipFile);
-                    formData.append('file', slipFile);
-                    formData.append('amount', amount);
-                    formData.append('log', 'true');
+                const transRef = `TOPUP-${Math.floor(100000 + Math.random() * 900000)}`;
+                usedSlipRefs.add(transRef);
 
-                    const headers = {};
-                    if (paymentConfig.apiKey) {
-                        if (paymentConfig.apiProvider === 'slipok') {
-                            headers['x-authorization'] = paymentConfig.apiKey;
-                        } else {
-                            headers['Authorization'] = `Bearer ${paymentConfig.apiKey}`;
-                        }
-                    }
+                const now = new Date();
+                const dateStr = now.toLocaleDateString('th-TH', { day: '2-digit', month: 'short', year: 'numeric' });
+                const timeStr = now.toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
 
-                    const response = await fetch(paymentConfig.apiUrl, {
-                        method: 'POST',
-                        headers: headers,
-                        body: formData
-                    });
-
-                    const json = await response.json();
-                    if (!response.ok || json.success === false || json.status === 400) {
-                        throw new Error(json.message || 'ไม่สามารถยืนยันสลิปจาก API ได้');
-                    }
-
-                    const slipInfo = json.data || json;
-                    verifyData = {
-                        transRef: slipInfo.transRef || slipInfo.ref || `REF-${Date.now()}`,
-                        amount: parseFloat(slipInfo.amount || amount),
-                        receiverName: (slipInfo.receiver && (slipInfo.receiver.displayName || slipInfo.receiver.name)) || 'Athittiyaporn',
-                        senderName: (slipInfo.sender && (slipInfo.sender.displayName || slipInfo.sender.name)) || currentUser.username,
-                        bankName: (slipInfo.sendingBank) || 'ธนาคารไทย (Verified API)'
-                    };
-                } else {
-                    // จำลองการตอบกลับจาก Slip Verification API (Sandbox) พร้อมตรวจสลิปซ้ำจากชื่อไฟล์+ขนาดไฟล์
-                    await new Promise(resolve => setTimeout(resolve, 1300));
-                    const fileSignature = `${slipFile.name}_${slipFile.size}_${slipFile.lastModified}`;
-                    if (usedSlipRefs.has(fileSignature)) {
-                        throw new Error('ตรวจพบสลิปซ้ำ! สลิปใบนี้ถูกใช้งานเติมเงินเข้าระบบไปแล้วค่ะ');
-                    }
-                    usedSlipRefs.add(fileSignature);
-
-                    verifyData = {
-                        transRef: `TXN${Math.floor(100000000 + Math.random() * 900000000)}`,
-                        amount: amount,
-                        receiverName: 'Athittiyaporn',
-                        senderName: currentUser ? currentUser.username : 'Member',
-                        bankName: 'PromptPay / Bank API Verified'
-                    };
-                }
-
-                // ตรวจสอบเลขอ้างอิงสลิปซ้ำ
-                if (usedSlipRefs.has(verifyData.transRef)) {
-                    throw new Error(`เลขอ้างอิงสลิป ${verifyData.transRef} ถูกใช้งานไปแล้วค่ะ`);
-                }
-                usedSlipRefs.add(verifyData.transRef);
-
-                // ตรวจสอบชื่อบัญชีผู้รับเงินตามที่แอดมินตั้งค่าไว้
-                const expectedCleanName = (paymentConfig.accountName || 'Athittiyaporn').replace(/เท่านั้น/g, '').trim();
-                if (paymentConfig.verifyReceiverName && expectedCleanName && !verifyData.receiverName.toLowerCase().includes(expectedCleanName.toLowerCase())) {
-                    throw new Error(`ชื่อบัญชีผู้รับไม่ถูกต้อง (พบ: ${verifyData.receiverName}) กรุณาโอนเข้าบัญชี ${paymentConfig.accountName} เท่านั้น`);
-                }
-
-                // เติมเครดิตเข้าบัญชีสำเร็จ
-                const creditedAmount = Number(verifyData.amount) || 0;
-                userBalance = Number(((Number(userBalance) || 0) + creditedAmount).toFixed(2));
-                if (currentUser) {
-                    currentUser.balance = userBalance;
-                    const regEntry = registeredUsers.find(u => u.username === currentUser.username);
-                    if (regEntry) regEntry.balance = userBalance;
-                }
-                document.getElementById('userBalance').innerText = `${userBalance.toFixed(2)} ฿`;
-
+                // บันทึกรายการเติมเงินในสถานะ "pending" (รอแอดมินกดอนุมัติเอง ไม่บวกเงินอัตโนมัติ)
                 slipVerifyLogs.unshift({
-                    transRef: verifyData.transRef,
-                    user: currentUser ? currentUser.username : 'Guest',
-                    amount: creditedAmount,
-                    receiver: verifyData.receiverName,
-                    date: new Date().toLocaleDateString('th-TH', { day: '2-digit', month: 'short', year: 'numeric' }),
-                    time: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' })
+                    id: transRef,
+                    transRef: transRef,
+                    user: currentUser.username,
+                    amount: Number(amount.toFixed(2)),
+                    receiver: paymentConfig.accountName || 'Athittiyaporn',
+                    slipImage: compressedSlipDataUrl,
+                    status: 'pending',
+                    date: dateStr,
+                    time: timeStr
                 });
 
-                resultBox.className = 'bg-white p-3.5 rounded-2xl border border-[#D8A3BE] text-xs space-y-1';
+                resultBox.className = 'bg-white p-3.5 rounded-2xl border border-amber-300 text-xs space-y-1';
                 resultBox.innerHTML = `
-                    <p class="text-[#9d5c7d] font-bold">ตรวจสอบสลิปผ่าน API สำเร็จ</p>
-                    <p class="text-slate-600">เลขอ้างอิง: <span class="font-mono text-[#9d5c7d]">${verifyData.transRef}</span></p>
-                    <p class="text-slate-600">ผู้รับเงิน: <span class="text-slate-800 font-medium">${verifyData.receiverName}</span></p>
-                    <p class="text-slate-600">ยอดเงินเข้า: <span class="text-emerald-600 font-bold">+${creditedAmount.toFixed(2)} ฿</span></p>
+                    <p class="text-amber-600 font-bold">ส่งสลิปแจ้งโอนเงินสำเร็จ (รอแอดมินอนุมัติ)</p>
+                    <p class="text-slate-600">เลขที่รายการ: <span class="font-mono text-[#9d5c7d] font-semibold">${transRef}</span></p>
+                    <p class="text-slate-600">ยอดแจ้งโอน: <span class="text-[#be185d] font-bold">${amount.toFixed(2)} ฿</span></p>
+                    <p class="text-[11px] text-slate-500">เครดิตจะเข้าบัญชีทันทีหลังจากแอดมินตรวจสอบและกดอนุมัติค่ะ</p>
                 `;
 
                 fileInput.value = '';
+                if (isAdminAuthenticated) {
+                    renderAdminTopupApprovals();
+                    renderAdminSummary();
+                }
                 await syncToGoogleSheet();
-                showToast(`ตรวจสอบสลิปสำเร็จ เติมเงิน +${creditedAmount.toFixed(2)} ฿ เรียบร้อยแล้วค่ะ`);
+                showToast(`ส่งสลิปยอด ${amount.toFixed(2)} ฿ สำเร็จ! กรุณารอแอดมินกดอนุมัติยอดค่ะ`);
 
                 setTimeout(() => {
                     closeModal('topupModal');
                     resultBox.classList.add('hidden');
-                }, 1600);
+                }, 1900);
 
             } catch (err) {
                 resultBox.className = 'bg-white p-3.5 rounded-2xl border border-rose-300 text-xs space-y-1';
                 resultBox.innerHTML = `
-                    <p class="text-rose-500 font-bold">การตรวจสอบสลิปไม่ผ่าน</p>
+                    <p class="text-rose-500 font-bold">เกิดข้อผิดพลาดในการส่งสลิป</p>
                     <p class="text-slate-600">${err.message}</p>
                 `;
                 showToast(err.message);
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.classList.remove('opacity-70', 'cursor-wait');
-                submitBtn.innerHTML = `<i data-lucide="shield-check" class="w-4 h-4"></i><span>ส่งสลิปตรวจสอบผ่าน API</span>`;
+                submitBtn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i><span>ส่งสลิปแจ้งแอดมินอนุมัติยอด</span>`;
                 if (typeof lucide !== 'undefined') lucide.createIcons();
             }
         }
@@ -2880,10 +2886,10 @@
             showToast(`เข้าสู่ระบบสำเร็จ ยินดีต้อนรับคุณ ${foundUser.username}`);
         }
 
-        // คำนวณยอดเงินคงเหลือสุทธิจริง (ยอดเติมเงินรวม - ยอดสั่งซื้อรวมทั้งหมด รวมถึงหมวดเว็บไซต์)
+        // คำนวณยอดเงินคงเหลือสุทธิจริง (นับเฉพาะรายการเติมเงินที่แอดมินกดอนุมัติแล้ว - ยอดสั่งซื้อรวม)
         function calculateNetUserBalance(username, fallbackBalance = 0) {
             if (!username) return Number(fallbackBalance) || 0;
-            const userTopups = slipVerifyLogs.filter(t => t.user === username);
+            const userTopups = slipVerifyLogs.filter(t => t.user === username && (t.status || 'approved') === 'approved');
             const userOrders = orderHistory.filter(o => o.buyer === username);
             if (userTopups.length > 0 || userOrders.length > 0) {
                 const totalIn = userTopups.reduce((sum, t) => sum + (Number(t.amount) || 0), 0);
@@ -3104,18 +3110,27 @@
                     </div>
                 `;
             } else {
-                topupsContainer.innerHTML = myTopups.map(top => `
-                    <div class="bg-white p-3.5 rounded-2xl border border-[#E5C1D5] flex items-center justify-between gap-2 text-xs shadow-2xs">
-                        <div class="space-y-0.5">
-                            <div class="flex items-center gap-2">
-                                <span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-600 font-bold text-[10px]">สำเร็จ</span>
-                                <span class="font-mono text-slate-700 font-semibold">${top.transRef}</span>
+                topupsContainer.innerHTML = myTopups.map(top => {
+                    const st = top.status || 'approved';
+                    const badgeHtml = st === 'approved'
+                        ? '<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-600 font-bold text-[10px]">อนุมัติแล้ว</span>'
+                        : (st === 'rejected'
+                            ? '<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-600 font-bold text-[10px]">ไม่ผ่านการอนุมัติ</span>'
+                            : '<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-700 font-bold text-[10px]">รอแอดมินอนุมัติ</span>');
+                    const amountColor = st === 'approved' ? 'text-emerald-600' : (st === 'rejected' ? 'text-rose-400 line-through' : 'text-amber-600');
+                    return `
+                        <div class="bg-white p-3.5 rounded-2xl border border-[#E5C1D5] flex items-center justify-between gap-2 text-xs shadow-2xs">
+                            <div class="space-y-0.5">
+                                <div class="flex items-center gap-2">
+                                    ${badgeHtml}
+                                    <span class="font-mono text-slate-700 font-semibold">${top.transRef}</span>
+                                </div>
+                                <p class="text-[11px] text-slate-400">โอนเข้า: ${top.receiver} • ${top.date || ''} เวลา ${top.time} น.</p>
                             </div>
-                            <p class="text-[11px] text-slate-400">โอนเข้า: ${top.receiver} • ${top.date || ''} เวลา ${top.time} น.</p>
+                            <span class="font-cute font-bold ${amountColor} text-base">+${Number(top.amount || 0).toFixed(2)} ฿</span>
                         </div>
-                        <span class="font-cute font-bold text-emerald-600 text-base">+${top.amount.toFixed(2)} ฿</span>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
             }
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
@@ -3154,6 +3169,7 @@
             }
             try {
                 renderAdminSummary();
+                renderAdminTopupApprovals();
                 renderAdminProducts();
                 renderAdminMailAccounts();
                 renderAdminOrders();
@@ -3169,7 +3185,7 @@
 
         function switchAdminTab(tabName, btnEl) {
             // ซ่อนทุก Tab
-            ['summary', 'products', 'settings', 'orders'].forEach(t => {
+            ['summary', 'topups', 'products', 'settings', 'orders'].forEach(t => {
                 const el = document.getElementById(`adminTab-${t}`);
                 if (el) el.classList.add('hidden');
             });
@@ -3186,6 +3202,7 @@
                 btnEl.classList.add('bg-[#D8A3BE]', 'text-slate-900');
             }
             if (tabName === 'summary') renderAdminSummary();
+            if (tabName === 'topups') renderAdminTopupApprovals();
             if (tabName === 'products') {
                 renderCategories();
                 renderAdminProducts();
@@ -3195,7 +3212,8 @@
 
         function renderAdminSummary() {
             const totalRevenue = orderHistory.reduce((sum, item) => sum + (item.price || 0), 0);
-            const totalTopup = slipVerifyLogs.reduce((sum, item) => sum + (item.amount || 0), 0);
+            const approvedTopups = slipVerifyLogs.filter(t => (t.status || 'approved') === 'approved');
+            const totalTopup = approvedTopups.reduce((sum, item) => sum + (item.amount || 0), 0);
             const orderCount = orderHistory.length;
             const avgOrder = orderCount > 0 ? (totalRevenue / orderCount) : 0;
 
@@ -3241,16 +3259,136 @@
             if (slipVerifyLogs.length === 0) {
                 topupContainer.innerHTML = `<p class="text-slate-400 text-center py-6">ยังไม่มีรายการเติมเงินเข้ามาในขณะนี้ค่ะ</p>`;
             } else {
-                topupContainer.innerHTML = slipVerifyLogs.map(log => `
-                    <div class="bg-[#FDF7FA] p-2.5 rounded-xl border border-[#E5C1D5] flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <p class="font-semibold text-slate-800 truncate">${log.user} <span class="text-[10px] font-mono text-slate-500">(${log.transRef})</span></p>
-                            <p class="text-[10px] text-slate-400">เวลา ${log.time} น.</p>
+                topupContainer.innerHTML = slipVerifyLogs.map(log => {
+                    const st = log.status || 'approved';
+                    const stTag = st === 'approved'
+                        ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 font-bold">อนุมัติแล้ว</span>'
+                        : (st === 'rejected'
+                            ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-600 font-bold">ปฏิเสธ</span>'
+                            : '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-700 font-bold">รออนุมัติ</span>');
+                    return `
+                        <div class="bg-[#FDF7FA] p-2.5 rounded-xl border border-[#E5C1D5] flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <p class="font-semibold text-slate-800 truncate flex items-center gap-1.5">${stTag} <span>${log.user}</span> <span class="text-[10px] font-mono text-slate-500">(${log.transRef})</span></p>
+                                <p class="text-[10px] text-slate-400">เวลา ${log.time} น.</p>
+                            </div>
+                            <span class="font-cute font-bold ${st === 'approved' ? 'text-emerald-600' : 'text-amber-600'} shrink-0">+${Number(log.amount || 0).toFixed(2)} ฿</span>
                         </div>
-                        <span class="font-cute font-bold text-emerald-600 shrink-0">+${log.amount.toFixed(2)} ฿</span>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
             }
+        }
+
+        // แสดงรายการแจ้งเติมเงินทั้งหมดในแท็บ Admin เพื่อกดอนุมัติหรือปฏิเสธ
+        function renderAdminTopupApprovals() {
+            const pendingCount = slipVerifyLogs.filter(t => (t.status || 'approved') === 'pending').length;
+            const badgeEl = document.getElementById('adminPendingTopupCount');
+            if (badgeEl) badgeEl.innerText = pendingCount;
+
+            const container = document.getElementById('adminTopupApprovalList');
+            if (!container) return;
+
+            if (slipVerifyLogs.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-slate-400 bg-white rounded-2xl border border-dashed border-[#E5C1D5] text-xs">
+                        ยังไม่มีรายการแจ้งโอนเงินเข้ามาในขณะนี้ค่ะ
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = slipVerifyLogs.map(log => {
+                const st = log.status || 'approved';
+                const isPending = st === 'pending';
+                const statusBadge = st === 'approved'
+                    ? '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[11px]">อนุมัติยอดแล้ว</span>'
+                    : (st === 'rejected'
+                        ? '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-600 font-bold text-[11px]">ปฏิเสธรายการ</span>'
+                        : '<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-bold text-[11px] animate-pulse">รอแอดมินอนุมัติ</span>');
+
+                return `
+                    <div class="bg-white p-4 rounded-2xl border-2 ${isPending ? 'border-[#D8A3BE]' : 'border-[#F2D2E1]'} flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs">
+                        <div class="flex items-start gap-3.5 min-w-0">
+                            ${log.slipImage ? `
+                                <a href="${log.slipImage}" target="_blank" title="คลิกเพื่อดูรูปสลิปขนาดเต็ม" class="shrink-0">
+                                    <img src="${log.slipImage}" alt="สลิป ${log.transRef}" class="w-16 h-20 object-cover rounded-xl border border-[#E5C1D5] bg-[#FDF7FA] hover:scale-105 transition">
+                                </a>
+                            ` : `
+                                <div class="w-16 h-20 rounded-xl border border-dashed border-[#E5C1D5] bg-[#FDF7FA] flex items-center justify-center text-[10px] text-slate-400 shrink-0 text-center p-1">
+                                    ไม่มีรูปตัวอย่าง
+                                </div>
+                            `}
+                            <div class="space-y-1 text-xs min-w-0">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    ${statusBadge}
+                                    <span class="font-mono font-bold text-[#9d5c7d]">${log.transRef}</span>
+                                </div>
+                                <p class="text-slate-700">ลูกค้า: <b class="text-slate-900 text-sm">${log.user}</b></p>
+                                <p class="text-slate-600">ยอดแจ้งเติมเงิน: <b class="font-cute text-base text-[#be185d]">+${Number(log.amount || 0).toFixed(2)} ฿</b></p>
+                                <p class="text-[11px] text-slate-400">แจ้งโอนเมื่อ: ${log.date || ''} เวลา ${log.time || ''} น.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 self-end sm:self-center shrink-0">
+                            ${isPending ? `
+                                <button type="button" onclick="adminApproveTopup('${log.transRef}')" class="btn-cute bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 shadow-xs">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 pointer-events-none"></i>
+                                    <span class="pointer-events-none">อนุมัติยอดเงิน (+${Number(log.amount || 0)}฿)</span>
+                                </button>
+                                <button type="button" onclick="adminRejectTopup('${log.transRef}')" class="px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-600 border border-rose-200 text-xs font-semibold cursor-pointer inline-flex items-center gap-1 transition">
+                                    <i data-lucide="x-circle" class="w-4 h-4 pointer-events-none"></i>
+                                    <span class="pointer-events-none">ปฏิเสธ</span>
+                                </button>
+                            ` : `
+                                <span class="text-xs text-slate-400 italic">${st === 'approved' ? 'เติมเครดิตให้ลูกค้าเรียบร้อยแล้ว' : 'ยกเลิกรายการแล้ว'}</span>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        async function adminApproveTopup(transRef) {
+            const targetLog = slipVerifyLogs.find(t => t.transRef === transRef);
+            if (!targetLog) return;
+            if ((targetLog.status || 'approved') === 'approved') {
+                showToast('รายการนี้ได้รับการอนุมัติไปแล้วค่ะ');
+                return;
+            }
+
+            targetLog.status = 'approved';
+            const addAmount = Number(targetLog.amount) || 0;
+
+            // อัปเดตยอดเครดิตให้สมาชิกคนดังกล่าวทันที
+            const targetUser = registeredUsers.find(u => u.username === targetLog.user);
+            if (targetUser) {
+                targetUser.balance = calculateNetUserBalance(targetUser.username, (Number(targetUser.balance) || 0) + addAmount);
+            }
+            if (currentUser && currentUser.username === targetLog.user) {
+                userBalance = calculateNetUserBalance(currentUser.username, (Number(userBalance) || 0) + addAmount);
+                currentUser.balance = userBalance;
+                const balEl = document.getElementById('userBalance');
+                if (balEl) balEl.innerText = `${userBalance.toFixed(2)} ฿`;
+            }
+
+            lastLocalMutationAt = Date.now();
+            renderAdminTopupApprovals();
+            renderAdminSummary();
+            await syncToGoogleSheet();
+            showToast(`อนุมัติยอดเติมเงิน +${addAmount.toFixed(2)} ฿ ให้คุณ ${targetLog.user} เรียบร้อยแล้วค่ะ`);
+        }
+
+        async function adminRejectTopup(transRef) {
+            const targetLog = slipVerifyLogs.find(t => t.transRef === transRef);
+            if (!targetLog) return;
+            targetLog.status = 'rejected';
+
+            lastLocalMutationAt = Date.now();
+            renderAdminTopupApprovals();
+            renderAdminSummary();
+            await syncToGoogleSheet();
+            showToast(`ปฏิเสธรายการเติมเงิน ${transRef} เรียบร้อยแล้วค่ะ`);
         }
 
         async function adminClearOrderHistory() {
@@ -4293,6 +4431,7 @@
                         slipVerifyLogs = d.topupLogs;
                         d.topupLogs.forEach(t => { if (t.transRef) usedSlipRefs.add(t.transRef); });
                     }
+                    renderAdminTopupApprovals();
                     if (Array.isArray(d.users)) {
                         registeredUsers = d.users.map(u => ({
                             ...u,
@@ -4309,6 +4448,8 @@
                                     updatedMe.balance = userBalance;
                                     currentUser.balance = userBalance;
                                 }
+                                const balEl = document.getElementById('userBalance');
+                                if (balEl) balEl.innerText = `${userBalance.toFixed(2)} ฿`;
                             }
                         }
                     }
@@ -4404,6 +4545,7 @@
                     renderReviews();
                     if (isAdminAuthenticated) {
                         renderAdminSummary();
+                        renderAdminTopupApprovals();
                         renderAdminProducts();
                         renderAdminMailAccounts();
                         renderAdminOrders();
