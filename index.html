@@ -128,7 +128,7 @@
     <!-- แถบประกาศด้านบน -->
     <div id="topAnnouncementBar" class="w-full max-w-6xl mx-auto mt-2 sm:mt-3 px-3 sm:px-6">
         <div class="bg-gradient-to-r from-[#D8A3BE] via-[#E5C1D5] to-[#D8A3BE] text-slate-900 text-xs sm:text-sm py-2 px-4 rounded-2xl text-center font-semibold shadow-sm border border-[#F2D2E1] break-words">
-            ยินดีต้อนรับสู่ Tricher shop ร้านขายแอพพรี ระบบอัตโนมัติ 24 ชม. •
+            ยินดีต้อนรับสู่ Tricher shop ร้านขายแอพพรี ระบบอัตโนมัติ 24 ชม.
         </div>
     </div>
 
@@ -896,7 +896,7 @@
 
                         <div>
                             <label class="block text-xs font-medium text-slate-500 mb-1">ข้อความแถบประกาศด้านบนสุด</label>
-                            <input type="text" id="settingAnnouncement" value="ยินดีต้อนรับสู่ Tricher shop ร้านขายแอพพรี ระบบอัตโนมัติ 24 ชม. • Line: @789kxbfn" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7FA] text-slate-800 border border-[#F2D2E1] focus:outline-none focus:border-[#D8A3BE]">
+                            <input type="text" id="settingAnnouncement" value="ยินดีต้อนรับสู่ Tricher shop ร้านขายแอพพรี ระบบอัตโนมัติ 24 ชม." class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7FA] text-slate-800 border border-[#F2D2E1] focus:outline-none focus:border-[#D8A3BE]">
                         </div>
 
                         <div>
@@ -2589,9 +2589,10 @@
                     document.getElementById('footerStoreLogo').src = saved.storeLogoUrl;
                 }
                 if (saved.announcement) {
+                    const cleanAnn = saved.announcement.replace(/\s*•?\s*Line:\s*@789kxbfn/gi, '').trim();
                     const annEl = document.getElementById('settingAnnouncement');
-                    if (annEl) annEl.value = saved.announcement;
-                    document.getElementById('topAnnouncementBar').innerText = saved.announcement;
+                    if (annEl) annEl.value = cleanAnn;
+                    document.getElementById('topAnnouncementBar').innerText = cleanAnn;
                 }
                 if (saved.heroDesc) {
                     const hdEl = document.getElementById('settingHeroDesc');
@@ -3599,7 +3600,7 @@
                 statusText.innerText = 'พร้อมให้บริการตลอด 24 ชั่วโมง (ระบบอัตโนมัติ)';
             } else {
                 statusDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-400';
-                statusText.innerText = 'กำลังปรับปรุงระบบชั่วคราว (ติดต่อแอดมินได้ทาง Line: @789kxbfn)';
+                statusText.innerText = 'กำลังปรับปรุงระบบชั่วคราว (ติดต่อแอดมินได้ทาง Line)';
             }
 
             renderProducts();
