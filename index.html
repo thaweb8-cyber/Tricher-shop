@@ -3,7 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tricher shop - ร้านขายแอพพรี 24 ชม.</title>
+    <title>Tricher shop</title>
+    <!-- Open Graph / Link Preview: แสดงเฉพาะชื่อร้าน Tricher shop และรูปโลโก้ร้าน -->
+    <meta property="og:title" content="Tricher shop">
+    <meta property="og:site_name" content="Tricher shop">
+    <meta property="og:image" content="https://i.ibb.co/BVQgTnJW/IMG-4088.jpg">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Tricher shop">
+    <meta name="twitter:image" content="https://i.ibb.co/BVQgTnJW/IMG-4088.jpg">
+    <link rel="icon" type="image/jpeg" href="https://i.ibb.co/BVQgTnJW/IMG-4088.jpg">
+    <link rel="apple-touch-icon" href="https://i.ibb.co/BVQgTnJW/IMG-4088.jpg">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Itim & Mali สไตล์ฟอนต์ลายมือคิวท์ๆ แบบฟอนต์ฮัมเพลง (HumPleng) -->
@@ -247,6 +258,10 @@
                             <i data-lucide="scroll-text" class="w-4 h-4"></i>
                             <span>กฎของร้าน</span>
                         </button>
+                        <button type="button" onclick="copyStoreShareLink()" class="bg-[#FDF7FA] hover:bg-[#F9E6EF] text-[#9d5c7d] border-2 border-[#E5C1D5] font-medium px-5 py-2.5 rounded-2xl flex items-center gap-2 text-sm sm:text-base shadow-sm transition cursor-pointer">
+                            <i data-lucide="share-2" class="w-4 h-4"></i>
+                            <span>คัดลอกลิงก์ร้าน</span>
+                        </button>
                         <a href="https://lin.ee/wraeE88" target="_blank" rel="noopener noreferrer" class="bg-[#FDF7FA] hover:bg-[#F9E6EF] text-[#9d5c7d] border-2 border-[#D8A3BE] font-medium px-5 py-2.5 rounded-2xl flex items-center gap-2 text-sm sm:text-base shadow-sm transition">
                             <i data-lucide="message-circle" class="w-4 h-4"></i>
                             <span>ติดต่อแอดมิน (Line)</span>
@@ -445,6 +460,10 @@
             <button type="button" onclick="openStoreRulesModal()" class="px-4 py-1.5 bg-[#FDF7FA] hover:bg-[#F9E6EF] text-[#9d5c7d] border border-[#E5C1D5] rounded-full text-xs font-semibold shadow-2xs transition inline-flex items-center gap-1.5 cursor-pointer">
                 <i data-lucide="scroll-text" class="w-3.5 h-3.5"></i>
                 <span>อ่านกฎของร้าน</span>
+            </button>
+            <button type="button" onclick="copyStoreShareLink()" class="px-4 py-1.5 bg-[#FDF7FA] hover:bg-[#F9E6EF] text-[#9d5c7d] border border-[#E5C1D5] rounded-full text-xs font-semibold shadow-2xs transition inline-flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                <span>คัดลอกลิงก์ร้าน</span>
             </button>
             <a href="https://lin.ee/wraeE88" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 bg-[#D8A3BE] hover:bg-[#E5C1D5] text-slate-900 rounded-full text-xs font-semibold shadow-xs transition inline-flex items-center gap-1.5">
                 <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
@@ -842,6 +861,21 @@
                             </div>
                         </div>
 
+                        <!-- กล่องแชร์ลิงก์ร้านค้า (แสดงเฉพาะชื่อร้าน Tricher shop และรูปโลโก้ร้าน) -->
+                        <div class="bg-[#F9E6EF]/75 p-4 rounded-2xl border border-[#E5C1D5] flex flex-col sm:flex-row items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <img id="sharePreviewLogo" src="https://i.ibb.co/BVQgTnJW/IMG-4088.jpg" alt="Tricher shop" class="w-12 h-12 rounded-2xl object-cover border-2 border-[#D8A3BE] bg-white shrink-0">
+                                <div>
+                                    <p id="sharePreviewName" class="font-cute font-bold text-base text-[#9d5c7d]">Tricher shop</p>
+                                    <p class="text-[11px] text-slate-500 font-mono truncate max-w-[230px]" id="sharePreviewUrlText"></p>
+                                </div>
+                            </div>
+                            <button type="button" onclick="copyStoreShareLink()" class="btn-cute bg-[#D8A3BE] text-slate-900 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer inline-flex items-center gap-1.5 shrink-0">
+                                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                                <span>คัดลอกลิงก์ส่งลูกค้า</span>
+                            </button>
+                        </div>
+
                         <div>
                             <label class="block text-xs font-medium text-slate-500 mb-1">ข้อความแถบประกาศด้านบนสุด</label>
                             <input type="text" id="settingAnnouncement" value="ยินดีต้อนรับสู่ Tricher shop ร้านขายแอพพรี ระบบอัตโนมัติ 24 ชม. • Line: @789kxbfn" class="w-full px-3.5 py-2.5 rounded-xl bg-[#FDF7FA] text-slate-800 border border-[#F2D2E1] focus:outline-none focus:border-[#D8A3BE]">
@@ -1218,7 +1252,7 @@
         let slipVerifyLogs = [];
 
         // รหัสผ่านเข้าสู่ระบบ Admin
-        let adminPassword = 'dowyoo45';
+        let adminPassword = '030711';
         let isAdminAuthenticated = false;
 
         let orderHistory = [];
@@ -1229,6 +1263,48 @@
         let currentFilter = 'all';
         let lastLocalMutationAt = 0;
         let selectedProductVariantMap = {};
+
+        // ฟังก์ชันอัปเดต Meta Tag สำหรับการส่งลิงก์ให้ขึ้นเฉพาะชื่อร้าน Tricher shop และรูปโลโก้ร้าน
+        function updateStoreShareMetadata(storeName, storeLogoUrl) {
+            const cleanName = (storeName || 'Tricher shop').trim();
+            const cleanLogo = (storeLogoUrl || 'https://i.ibb.co/BVQgTnJW/IMG-4088.jpg').trim();
+            document.title = cleanName;
+
+            const setMeta = (selector, content) => {
+                const el = document.querySelector(selector);
+                if (el) el.setAttribute('content', content);
+            };
+            setMeta('meta[property="og:title"]', cleanName);
+            setMeta('meta[property="og:site_name"]', cleanName);
+            setMeta('meta[property="og:image"]', cleanLogo);
+            setMeta('meta[name="twitter:title"]', cleanName);
+            setMeta('meta[name="twitter:image"]', cleanLogo);
+
+            const shareNameEl = document.getElementById('sharePreviewName');
+            const shareLogoEl = document.getElementById('sharePreviewLogo');
+            const shareUrlEl = document.getElementById('sharePreviewUrlText');
+            if (shareNameEl) shareNameEl.innerText = cleanName;
+            if (shareLogoEl) shareLogoEl.src = cleanLogo;
+            if (shareUrlEl) shareUrlEl.innerText = window.location.href;
+        }
+
+        // คัดลอกลิงก์ร้านส่งให้ลูกค้า (แสดงเฉพาะชื่อร้าน Tricher shop และลิงก์)
+        async function copyStoreShareLink() {
+            const storeName = document.getElementById('navStoreName')?.innerText.trim() || 'Tricher shop';
+            const storeUrl = window.location.href;
+            const shareText = `${storeName}\n${storeUrl}`;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: storeName,
+                        url: storeUrl
+                    });
+                    return;
+                } catch (err) {}
+            }
+            copyTextSafe(shareText, `คัดลอกลิงก์ร้าน ${storeName} เรียบร้อยแล้วค่ะ`);
+        }
 
         // Helper คำนวณสต็อกรวมของสินค้า (รองรับทั้งแบบปกติและแบบมีแพ็กเกจย่อย Variants)
         function getProductTotalStock(item) {
@@ -3344,8 +3420,8 @@
 
             updateTopupQR();
 
-            // อัปเดตชื่อร้านและรูปโลโก้ทุกจุดบนหน้าเว็บทันที
-            document.title = `${storeName} - ร้านขายแอพพรีสุดคิวท์ 24 ชม.`;
+            // อัปเดตชื่อร้านและรูปโลโก้ทุกจุดบนหน้าเว็บ + Meta Tag ส่งลิงก์ทันที
+            updateStoreShareMetadata(storeName, storeLogoUrl);
             document.getElementById('navStoreName').innerText = storeName;
             document.getElementById('heroStoreTitle').innerText = storeName;
             document.getElementById('bannerStoreTitle').innerText = storeName;
@@ -3532,7 +3608,7 @@
             const customUrlInput = document.getElementById('settingCustomQrUrl')?.value.trim();
             if (customUrlInput) paymentConfig.customQrUrl = customUrlInput;
 
-            document.title = `${storeName} - ร้านขายแอพพรีสุดคิวท์ 24 ชม.`;
+            updateStoreShareMetadata(storeName, storeLogoUrl);
             document.getElementById('navStoreName').innerText = storeName;
             document.getElementById('heroStoreTitle').innerText = storeName;
             document.getElementById('bannerStoreTitle').innerText = storeName;
@@ -3708,6 +3784,14 @@
                             document.getElementById('heroStoreTitle').innerText = s.storeName;
                             document.getElementById('bannerStoreTitle').innerText = s.storeName;
                             document.getElementById('footerStoreName').innerText = s.storeName;
+                            updateStoreShareMetadata(s.storeName, s.storeLogoUrl || document.getElementById('settingStoreLogoUrl')?.value);
+                        }
+                        if (s.storeLogoUrl && s.storeLogoUrl.startsWith('http')) {
+                            document.getElementById('settingStoreLogoUrl').value = s.storeLogoUrl;
+                            document.getElementById('navStoreLogo').innerHTML = `<img src="${s.storeLogoUrl}" alt="${s.storeName || 'Tricher shop'}" onerror="this.onerror=null; this.src='https://placehold.co/100x100/F9E6EF/9d5c7d?text=Logo';" class="w-full h-full object-cover">`;
+                            document.getElementById('bannerStoreLogo').src = s.storeLogoUrl;
+                            document.getElementById('footerStoreLogo').src = s.storeLogoUrl;
+                            updateStoreShareMetadata(s.storeName || document.getElementById('settingStoreName')?.value, s.storeLogoUrl);
                         }
                         if (typeof s.rulesText === 'string') {
                             storeRulesConfig.text = s.rulesText;
@@ -3758,6 +3842,7 @@
             if (gsInput && googleScriptWebAppUrl) {
                 gsInput.value = googleScriptWebAppUrl;
             }
+            updateStoreShareMetadata('Tricher shop', 'https://i.ibb.co/BVQgTnJW/IMG-4088.jpg');
             updateAuthUI();
             updateStoreStatsDisplay();
             renderStoreRules();
